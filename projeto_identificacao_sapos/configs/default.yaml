@@ -1,0 +1,18 @@
+seed: 42
+
+paths:
+  data_dir: data/processed
+  output_dir: models
+  reports_dir: reports
+
+image:
+  size: 224
+  validation_split: 0.2
+
+training:
+  epochs: 10
+  batch_size: 16
+  learning_rate: 0.0001
+  num_workers: 2
+  pretrained: true
+  confidence_threshold: 0.70
