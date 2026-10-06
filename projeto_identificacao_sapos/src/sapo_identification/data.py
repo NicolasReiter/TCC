@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from PIL import Image
+
 SUPPORTED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 
 
@@ -32,3 +34,37 @@ def validate_imagefolder(data_dir: str | Path) -> dict[str, int]:
     if not counts:
         raise ValueError(f"Nenhuma imagem encontrada em {root}")
     return counts
+
+def convert_to_grayscale(
+    input_dir: str | Path,
+    output_dir: str | Path,
+) -> int:
+    """Converte as imagens para escala de cinza preservando a estrutura de pastas."""
+    input_root = Path(input_dir)
+    output_root = Path(output_dir)
+
+    images = list_images(input_root)
+
+    if not images:
+        raise ValueError(f"Nenhuma imagem encontrada em {input_root}")
+
+    converted = 0
+
+    for image_path in images:
+        # Mantém o caminho relativo da imagem
+        relative_path = image_path.relative_to(input_root)
+
+        # Define onde a imagem processada será salva
+        output_path = output_root / relative_path
+
+        # Cria as pastas necessárias
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+
+        # Abre e converte a imagem
+        with Image.open(image_path) as image:
+            grayscale_image = image.convert("L")
+            grayscale_image.save(output_path)
+
+        converted += 1
+
+    return converted

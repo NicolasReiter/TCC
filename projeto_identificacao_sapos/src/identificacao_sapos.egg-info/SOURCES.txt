@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+src/identificacao_sapos.egg-info/PKG-INFO
+src/identificacao_sapos.egg-info/SOURCES.txt
+src/identificacao_sapos.egg-info/dependency_links.txt
+src/identificacao_sapos.egg-info/entry_points.txt
+src/identificacao_sapos.egg-info/requires.txt
+src/identificacao_sapos.egg-info/top_level.txt
+src/sapo_identification/__init__.py
+src/sapo_identification/cli.py
+src/sapo_identification/config.py
+src/sapo_identification/data.py
+src/sapo_identification/inference.py
+src/sapo_identification/training.py
+tests/test_config.py
+tests/test_data.py

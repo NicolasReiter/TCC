@@ -1,0 +1,4 @@
+[console_scripts]
+sapo-grayscale = sapo_identification.cli:grayscale_command
+sapo-predict = sapo_identification.cli:predict_command
+sapo-train = sapo_identification.cli:train_command

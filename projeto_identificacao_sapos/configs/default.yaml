@@ -1,6 +1,8 @@
 seed: 42
 
 paths:
+  raw_data_dir: data/raw
+  interim_data_dir: data/interim
   data_dir: data/processed
   output_dir: models
   reports_dir: reports
