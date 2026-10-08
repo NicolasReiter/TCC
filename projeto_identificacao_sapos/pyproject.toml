@@ -12,6 +12,7 @@ dependencies = [
     "numpy>=1.26",
     "pillow>=10.0",
     "pyyaml>=6.0",
+    "opencv-python>=4.10",
 ]
 
 [project.optional-dependencies]
@@ -29,6 +30,7 @@ dev = [
 [project.scripts]
 sapo-train = "sapo_identification.cli:train_command"
 sapo-predict = "sapo_identification.cli:predict_command"
+sapo-crop = "sapo_identification.cli:crop_command"
 sapo-grayscale = "sapo_identification.cli:grayscale_command"
 
 [tool.setuptools.packages.find]
