@@ -9,6 +9,7 @@ from .inference import predict_image
 from .preprocessing import (
     convert_to_grayscale,
     crop_frog_body,
+    identify_abdomen_border,
 )
 from .training import train
 
@@ -193,3 +194,167 @@ def grayscale_command() -> None:
         f"Conversão concluída. "
         f"{total} imagens processadas."
     )
+
+def abdomen_command() -> None:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Identifica a borda da região abdominal dos sapos."
+        )
+    )
+
+    parser.add_argument(
+        "--config",
+        default="configs/default.yaml",
+    )
+
+    args = parser.parse_args()
+
+    config = load_config(args.config)
+
+    input_dir = Path(
+        config["paths"]["cropped_data_dir"]
+    )
+
+    border_dir = Path(
+        config["paths"]["abdomen_border_dir"]
+    )
+
+    mask_dir = Path(
+        config["paths"]["abdomen_mask_dir"]
+    )
+
+    abdomen_config = (
+        config
+        .get("preprocessing", {})
+        .get("abdomen", {})
+    )
+
+    print(
+        f"Imagens de entrada: {input_dir}"
+    )
+
+    print(
+        f"Bordas do abdômen: {border_dir}"
+    )
+
+    print(
+        f"Máscaras do abdômen: {mask_dir}"
+    )
+
+    print(
+        "Iniciando identificação da região abdominal..."
+    )
+
+    processed, failed = identify_abdomen_border(
+    input_dir=input_dir,
+    border_dir=border_dir,
+    mask_dir=mask_dir,
+
+    blue_h_min=int(
+        abdomen_config.get(
+            "blue_h_min",
+            85,
+        )
+    ),
+
+    blue_h_max=int(
+        abdomen_config.get(
+            "blue_h_max",
+            135,
+        )
+    ),
+
+    saturation_min=int(
+        abdomen_config.get(
+            "saturation_min",
+            45,
+        )
+    ),
+
+    light_value_max=int(
+        abdomen_config.get(
+            "light_value_max",
+            185,
+        )
+    ),
+
+    top_ratio=float(
+        abdomen_config.get(
+            "top_ratio",
+            0.18,
+        )
+    ),
+
+    bottom_ratio=float(
+        abdomen_config.get(
+            "bottom_ratio",
+            0.86,
+        )
+    ),
+
+    center_search_ratio=float(
+        abdomen_config.get(
+            "center_search_ratio",
+            0.18,
+        )
+    ),
+
+    width_scale=float(
+        abdomen_config.get(
+            "width_scale",
+            1.25,
+        )
+    ),
+
+    min_radius_factor=float(
+        abdomen_config.get(
+            "min_radius_factor",
+            0.70,
+        )
+    ),
+
+    max_radius_factor=float(
+        abdomen_config.get(
+            "max_radius_factor",
+            1.45,
+        )
+    ),
+
+    smooth_window=int(
+        abdomen_config.get(
+            "smooth_window",
+            21,
+        )
+    ),
+
+    taper_start=float(
+    abdomen_config.get(
+        "taper_start",
+        0.68,
+        )
+    ),
+
+    taper_strength=float(
+        abdomen_config.get(
+            "taper_strength",
+            0.28,
+        )
+    ),
+
+    max_side_step_ratio=float(
+    abdomen_config.get(
+        "max_side_step_ratio",
+        0.015,
+    )
+),
+)
+
+    print(
+        f"Identificação concluída. "
+        f"{processed} imagens processadas."
+    )
+
+    if failed:
+        print(
+            f"{failed} imagens não puderam ser processadas."
+        )
