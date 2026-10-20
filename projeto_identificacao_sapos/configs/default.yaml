@@ -13,8 +13,9 @@ paths:
   reports_dir: reports
 
 preprocessing:
+
   crop:
-    padding: 0.15
+    padding: 0.30
     min_area_ratio: 0.01
 
   abdomen:
@@ -41,8 +42,11 @@ preprocessing:
 
     max_side_step_ratio: 0.015
 
+    center_anchor_strength: 0.55
+    max_center_deviation_ratio: 0.08
+
 image:
-  size: 224
+  size: 448
   validation_split: 0.2
 
 training:

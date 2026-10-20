@@ -14,29 +14,42 @@ from .preprocessing import (
 from .training import train
 
 
-def train_command() -> None:
-    parser = argparse.ArgumentParser(
-        description="Treina o identificador de sapos."
-    )
+def _load_command_config(description: str) -> dict:
+    """Carrega o arquivo de configuração informado pela linha de comando."""
 
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument(
         "--config",
         default="configs/default.yaml",
     )
 
     args = parser.parse_args()
+    return load_config(args.config)
 
-    config = load_config(args.config)
 
-    set_seed(
-        int(config.get("seed", 42))
+def _print_result(
+    operation: str,
+    processed: int,
+    failed: int = 0,
+) -> None:
+    """Exibe o resultado de uma operação."""
+
+    print(f"{operation}: {processed} imagens processadas.")
+
+    if failed:
+        print(f"{failed} imagens não puderam ser processadas.")
+
+
+def train_command() -> None:
+    config = _load_command_config(
+        "Treina o identificador de sapos."
     )
+
+    set_seed(int(config.get("seed", 42)))
 
     checkpoint = train(config)
 
-    print(
-        f"Checkpoint salvo em: {checkpoint}"
-    )
+    print(f"Checkpoint salvo em: {checkpoint}")
 
 
 def predict_command() -> None:
@@ -80,281 +93,131 @@ def predict_command() -> None:
 
 
 def crop_command() -> None:
-    parser = argparse.ArgumentParser(
-        description="Recorta automaticamente o corpo dos sapos."
+    config = _load_command_config(
+        "Recorta automaticamente o corpo dos sapos."
     )
 
-    parser.add_argument(
-        "--config",
-        default="configs/default.yaml",
-    )
-
-    args = parser.parse_args()
-
-    config = load_config(args.config)
-
-    input_dir = Path(
-        config["paths"]["raw_data_dir"]
-    )
-
-    output_dir = Path(
-        config["paths"]["cropped_data_dir"]
-    )
-
+    paths = config["paths"]
     crop_config = (
-        config
-        .get("preprocessing", {})
+        config.get("preprocessing", {})
         .get("crop", {})
+        or {}
     )
 
-    padding = float(
-        crop_config.get(
-            "padding",
-            0.15,
-        )
-    )
+    input_dir = Path(paths["raw_data_dir"])
+    output_dir = Path(paths["cropped_data_dir"])
 
-    min_area_ratio = float(
-        crop_config.get(
-            "min_area_ratio",
-            0.01,
-        )
-    )
-
-    print(
-        f"Imagens de entrada: {input_dir}"
-    )
-
-    print(
-        f"Imagens de saída: {output_dir}"
-    )
-
-    print(
-        "Iniciando recorte automático dos sapos..."
-    )
+    print(f"Entrada: {input_dir}")
+    print(f"Saída: {output_dir}")
 
     processed, failed = crop_frog_body(
         input_dir=input_dir,
         output_dir=output_dir,
-        padding=padding,
-        min_area_ratio=min_area_ratio,
+        padding=float(
+            crop_config.get("padding", 0.15)
+        ),
+        min_area_ratio=float(
+            crop_config.get("min_area_ratio", 0.01)
+        ),
     )
 
-    print(
-        f"Recorte concluído. "
-        f"{processed} imagens processadas."
+    _print_result(
+        "Recorte concluído",
+        processed,
+        failed,
     )
-
-    if failed:
-        print(
-            f"{failed} imagens não puderam ser processadas."
-        )
 
 
 def grayscale_command() -> None:
-    parser = argparse.ArgumentParser(
-        description="Converte as imagens para escala de cinza."
+    config = _load_command_config(
+        "Converte as imagens para escala de cinza."
     )
 
-    parser.add_argument(
-        "--config",
-        default="configs/default.yaml",
-    )
+    paths = config["paths"]
 
-    args = parser.parse_args()
+    input_dir = Path(paths["cropped_data_dir"])
+    output_dir = Path(paths["grayscale_data_dir"])
 
-    config = load_config(args.config)
+    print(f"Entrada: {input_dir}")
+    print(f"Saída: {output_dir}")
 
-    input_dir = Path(
-        config["paths"]["cropped_data_dir"]
-    )
-
-    output_dir = Path(
-        config["paths"]["grayscale_data_dir"]
-    )
-
-    print(
-        f"Imagens de entrada: {input_dir}"
-    )
-
-    print(
-        f"Imagens de saída: {output_dir}"
-    )
-
-    print(
-        "Iniciando conversão para escala de cinza..."
-    )
-
-    total = convert_to_grayscale(
+    processed = convert_to_grayscale(
         input_dir=input_dir,
         output_dir=output_dir,
     )
 
-    print(
-        f"Conversão concluída. "
-        f"{total} imagens processadas."
+    _print_result(
+        "Conversão concluída",
+        processed,
     )
+
 
 def abdomen_command() -> None:
-    parser = argparse.ArgumentParser(
-        description=(
-            "Identifica a borda da região abdominal dos sapos."
-        )
+    config = _load_command_config(
+        "Identifica a região abdominal dos sapos."
     )
 
-    parser.add_argument(
-        "--config",
-        default="configs/default.yaml",
-    )
-
-    args = parser.parse_args()
-
-    config = load_config(args.config)
-
-    input_dir = Path(
-        config["paths"]["cropped_data_dir"]
-    )
-
-    border_dir = Path(
-        config["paths"]["abdomen_border_dir"]
-    )
-
-    mask_dir = Path(
-        config["paths"]["abdomen_mask_dir"]
-    )
+    paths = config["paths"]
 
     abdomen_config = (
-        config
-        .get("preprocessing", {})
+        config.get("preprocessing", {})
         .get("abdomen", {})
+        or {}
     )
 
-    print(
-        f"Imagens de entrada: {input_dir}"
-    )
+    input_dir = Path(paths["cropped_data_dir"])
+    border_dir = Path(paths["abdomen_border_dir"])
+    mask_dir = Path(paths["abdomen_mask_dir"])
 
-    print(
-        f"Bordas do abdômen: {border_dir}"
-    )
+    print(f"Entrada: {input_dir}")
+    print(f"Bordas: {border_dir}")
+    print(f"Máscaras: {mask_dir}")
 
-    print(
-        f"Máscaras do abdômen: {mask_dir}"
-    )
+    defaults = {
+        "blue_h_min": 85,
+        "blue_h_max": 135,
+        "saturation_min": 45,
+        "light_value_max": 185,
+        "top_ratio": 0.18,
+        "bottom_ratio": 0.78,
+        "center_search_ratio": 0.12,
+        "width_scale": 1.10,
+        "min_radius_factor": 0.80,
+        "max_radius_factor": 1.10,
+        "smooth_window": 41,
+        "taper_start": 0.65,
+        "taper_strength": 0.25,
+        "max_side_step_ratio": 0.015,
+        "center_anchor_strength": 0.55,
+        "max_center_deviation_ratio": 0.08,
+    }
 
-    print(
-        "Iniciando identificação da região abdominal..."
-    )
+    integer_parameters = {
+        "blue_h_min",
+        "blue_h_max",
+        "saturation_min",
+        "light_value_max",
+        "smooth_window",
+    }
+
+    parameters = {
+        name: (
+            int(abdomen_config.get(name, default))
+            if name in integer_parameters
+            else float(abdomen_config.get(name, default))
+        )
+        for name, default in defaults.items()
+    }
 
     processed, failed = identify_abdomen_border(
-    input_dir=input_dir,
-    border_dir=border_dir,
-    mask_dir=mask_dir,
-
-    blue_h_min=int(
-        abdomen_config.get(
-            "blue_h_min",
-            85,
-        )
-    ),
-
-    blue_h_max=int(
-        abdomen_config.get(
-            "blue_h_max",
-            135,
-        )
-    ),
-
-    saturation_min=int(
-        abdomen_config.get(
-            "saturation_min",
-            45,
-        )
-    ),
-
-    light_value_max=int(
-        abdomen_config.get(
-            "light_value_max",
-            185,
-        )
-    ),
-
-    top_ratio=float(
-        abdomen_config.get(
-            "top_ratio",
-            0.18,
-        )
-    ),
-
-    bottom_ratio=float(
-        abdomen_config.get(
-            "bottom_ratio",
-            0.86,
-        )
-    ),
-
-    center_search_ratio=float(
-        abdomen_config.get(
-            "center_search_ratio",
-            0.18,
-        )
-    ),
-
-    width_scale=float(
-        abdomen_config.get(
-            "width_scale",
-            1.25,
-        )
-    ),
-
-    min_radius_factor=float(
-        abdomen_config.get(
-            "min_radius_factor",
-            0.70,
-        )
-    ),
-
-    max_radius_factor=float(
-        abdomen_config.get(
-            "max_radius_factor",
-            1.45,
-        )
-    ),
-
-    smooth_window=int(
-        abdomen_config.get(
-            "smooth_window",
-            21,
-        )
-    ),
-
-    taper_start=float(
-    abdomen_config.get(
-        "taper_start",
-        0.68,
-        )
-    ),
-
-    taper_strength=float(
-        abdomen_config.get(
-            "taper_strength",
-            0.28,
-        )
-    ),
-
-    max_side_step_ratio=float(
-    abdomen_config.get(
-        "max_side_step_ratio",
-        0.015,
-    )
-),
-)
-
-    print(
-        f"Identificação concluída. "
-        f"{processed} imagens processadas."
+        input_dir=input_dir,
+        border_dir=border_dir,
+        mask_dir=mask_dir,
+        **parameters,
     )
 
-    if failed:
-        print(
-            f"{failed} imagens não puderam ser processadas."
-        )
+    _print_result(
+        "Identificação concluída",
+        processed,
+        failed,
+    )
