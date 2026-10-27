@@ -16,6 +16,7 @@ src/sapo_identification/preprocessing/__init__.py
 src/sapo_identification/preprocessing/abdomen.py
 src/sapo_identification/preprocessing/crop.py
 src/sapo_identification/preprocessing/grayscale.py
+src/sapo_identification/preprocessing/roi.py
 src/sapo_identification/preprocessing/utils.py
 tests/test_config.py
 tests/test_data.py

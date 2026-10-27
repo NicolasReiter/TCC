@@ -6,6 +6,8 @@ paths:
   grayscale_data_dir: data/interim/grayscale
   abdomen_border_dir: data/interim/abdomen_border
   abdomen_mask_dir: data/interim/abdomen_mask
+  abdomen_roi_dir: data/interim/abdomen_roi
+
   data_dir: data/processed
   output_dir: models
   reports_dir: reports

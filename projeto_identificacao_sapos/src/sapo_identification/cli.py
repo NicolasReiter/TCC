@@ -9,6 +9,7 @@ from .inference import predict_image
 from .preprocessing import (
     convert_to_grayscale,
     crop_frog_body,
+    extract_abdomen_roi,
     identify_abdomen_border,
 )
 from .training import train
@@ -246,3 +247,28 @@ def abdomen_command() -> None:
         processed,
         failed,
     )
+
+def roi_command() -> None:
+    config = _load_command_config(
+        "Extrai a região abdominal dos sapos."
+    )
+
+    paths = config["paths"]
+
+    processed, failed = extract_abdomen_roi(
+        input_dir=Path(
+            paths["cropped_data_dir"]
+        ),
+        mask_dir=Path(
+            paths["abdomen_mask_dir"]
+        ),
+        output_dir=Path(
+            paths["abdomen_roi_dir"]
+        ),
+    )
+
+    _print_result(
+        "Extração concluída",
+        processed,
+        failed,
+    )    
