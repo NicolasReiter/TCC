@@ -11,7 +11,11 @@ src/sapo_identification/cli.py
 src/sapo_identification/config.py
 src/sapo_identification/data.py
 src/sapo_identification/inference.py
-src/sapo_identification/preprocessing.py
 src/sapo_identification/training.py
+src/sapo_identification/preprocessing/__init__.py
+src/sapo_identification/preprocessing/abdomen.py
+src/sapo_identification/preprocessing/crop.py
+src/sapo_identification/preprocessing/grayscale.py
+src/sapo_identification/preprocessing/utils.py
 tests/test_config.py
 tests/test_data.py

@@ -4,10 +4,8 @@ paths:
   raw_data_dir: data/raw
   cropped_data_dir: data/interim/cropped
   grayscale_data_dir: data/interim/grayscale
-
   abdomen_border_dir: data/interim/abdomen_border
   abdomen_mask_dir: data/interim/abdomen_mask
-
   data_dir: data/processed
   output_dir: models
   reports_dir: reports
