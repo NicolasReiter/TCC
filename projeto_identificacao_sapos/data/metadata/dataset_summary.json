@@ -2,5 +2,17 @@
   "species": "Melanophryniscus spectabilis",
   "individuals": 25,
   "gallery_images": 25,
-  "failed": 0
+  "failed": 0,
+  "query_images": 175,
+  "failed_queries": 0,
+  "queries_per_individual": 7,
+  "transformations": [
+    "rotate_m5",
+    "rotate_p5",
+    "brightness_085",
+    "brightness_115",
+    "contrast_085",
+    "contrast_115",
+    "blur"
+  ]
 }

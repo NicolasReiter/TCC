@@ -54,6 +54,21 @@ image:
   size: 448
   validation_split: 0.2
 
+augmentation:
+  rotation_angles:
+    - -5
+    - 5
+
+  brightness_factors:
+    - 0.85
+    - 1.15
+
+  contrast_factors:
+    - 0.85
+    - 1.15
+
+  blur_kernel: 3
+
 training:
   epochs: 10
   batch_size: 16

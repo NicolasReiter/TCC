@@ -7,6 +7,7 @@ src/identificacao_sapos.egg-info/entry_points.txt
 src/identificacao_sapos.egg-info/requires.txt
 src/identificacao_sapos.egg-info/top_level.txt
 src/sapo_identification/__init__.py
+src/sapo_identification/augmentation.py
 src/sapo_identification/cli.py
 src/sapo_identification/config.py
 src/sapo_identification/data.py

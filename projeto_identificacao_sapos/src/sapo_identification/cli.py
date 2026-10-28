@@ -13,6 +13,7 @@ from .preprocessing import (
     identify_abdomen_border,
 )
 from .dataset import build_dataset
+from .augmentation import generate_queries
 from .training import train
 
 
@@ -299,3 +300,67 @@ def dataset_command() -> None:
         processed,
         failed,
     )    
+
+def augmentation_command() -> None:
+    config = _load_command_config(
+        "Gera queries sintéticas para identificação."
+    )
+
+    paths = config["paths"]
+
+    augmentation_config = (
+        config.get("augmentation", {})
+        or {}
+    )
+
+    rotation_angles = tuple(
+        float(value)
+        for value in augmentation_config.get(
+            "rotation_angles",
+            [-5, 5],
+        )
+    )
+
+    brightness_factors = tuple(
+        float(value)
+        for value in augmentation_config.get(
+            "brightness_factors",
+            [0.85, 1.15],
+        )
+    )
+
+    contrast_factors = tuple(
+        float(value)
+        for value in augmentation_config.get(
+            "contrast_factors",
+            [0.85, 1.15],
+        )
+    )
+
+    processed, failed = generate_queries(
+        gallery_dir=Path(
+            paths["gallery_dir"]
+        ),
+        queries_dir=Path(
+            paths["queries_dir"]
+        ),
+        metadata_dir=Path(
+            paths["metadata_dir"]
+        ),
+        species="Melanophryniscus spectabilis",
+        rotation_angles=rotation_angles,
+        brightness_factors=brightness_factors,
+        contrast_factors=contrast_factors,
+        blur_kernel=int(
+            augmentation_config.get(
+                "blur_kernel",
+                3,
+            )
+        ),
+    )
+
+    _print_result(
+        "Queries geradas",
+        processed,
+        failed,
+    )
