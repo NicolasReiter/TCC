@@ -12,6 +12,7 @@ from .preprocessing import (
     extract_abdomen_roi,
     identify_abdomen_border,
 )
+from .dataset import build_dataset
 from .training import train
 
 
@@ -269,6 +270,32 @@ def roi_command() -> None:
 
     _print_result(
         "Extração concluída",
+        processed,
+        failed,
+    )
+
+def dataset_command() -> None:
+    config = _load_command_config(
+        "Organiza o dataset para identificação one-shot."
+    )
+
+    paths = config["paths"]
+
+    processed, failed = build_dataset(
+        roi_dir=Path(
+            paths["abdomen_roi_dir"]
+        ),
+        gallery_dir=Path(
+            paths["gallery_dir"]
+        ),
+        metadata_dir=Path(
+            paths["metadata_dir"]
+        ),
+        species="Melanophryniscus spectabilis",
+    )
+
+    _print_result(
+        "Dataset organizado",
         processed,
         failed,
     )    

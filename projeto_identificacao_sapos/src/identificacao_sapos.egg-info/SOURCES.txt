@@ -10,6 +10,7 @@ src/sapo_identification/__init__.py
 src/sapo_identification/cli.py
 src/sapo_identification/config.py
 src/sapo_identification/data.py
+src/sapo_identification/dataset.py
 src/sapo_identification/inference.py
 src/sapo_identification/training.py
 src/sapo_identification/preprocessing/__init__.py

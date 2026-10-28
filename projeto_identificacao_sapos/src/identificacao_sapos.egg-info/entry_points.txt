@@ -1,6 +1,7 @@
 [console_scripts]
 sapo-abdomen = sapo_identification.cli:abdomen_command
 sapo-crop = sapo_identification.cli:crop_command
+sapo-dataset = sapo_identification.cli:dataset_command
 sapo-grayscale = sapo_identification.cli:grayscale_command
 sapo-predict = sapo_identification.cli:predict_command
 sapo-roi = sapo_identification.cli:roi_command

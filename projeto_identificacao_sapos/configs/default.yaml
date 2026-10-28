@@ -8,6 +8,11 @@ paths:
   abdomen_mask_dir: data/interim/abdomen_mask
   abdomen_roi_dir: data/interim/abdomen_roi
 
+  metadata_dir: data/metadata
+
+  gallery_dir: data/processed/gallery
+  queries_dir: data/processed/queries
+
   data_dir: data/processed
   output_dir: models
   reports_dir: reports
