@@ -1,0 +1,68 @@
+{
+  "method": "ORB + Brute Force Matcher",
+  "gallery_images": 25,
+  "query_images": 175,
+  "evaluated_queries": 175,
+  "failed_queries": 0,
+  "top1_correct": 175,
+  "top1_accuracy": 1.0,
+  "top3_correct": 175,
+  "top3_accuracy": 1.0,
+  "parameters": {
+    "nfeatures": 2000,
+    "ratio_threshold": 0.75,
+    "foreground_threshold": 5,
+    "mask_erode_kernel": 5
+  },
+  "by_transformation": {
+    "blur": {
+      "total": 25,
+      "top1_correct": 25,
+      "top3_correct": 25,
+      "top1_accuracy": 1.0,
+      "top3_accuracy": 1.0
+    },
+    "brightness_080": {
+      "total": 25,
+      "top1_correct": 25,
+      "top3_correct": 25,
+      "top1_accuracy": 1.0,
+      "top3_accuracy": 1.0
+    },
+    "brightness_120": {
+      "total": 25,
+      "top1_correct": 25,
+      "top3_correct": 25,
+      "top1_accuracy": 1.0,
+      "top3_accuracy": 1.0
+    },
+    "contrast_080": {
+      "total": 25,
+      "top1_correct": 25,
+      "top3_correct": 25,
+      "top1_accuracy": 1.0,
+      "top3_accuracy": 1.0
+    },
+    "contrast_120": {
+      "total": 25,
+      "top1_correct": 25,
+      "top3_correct": 25,
+      "top1_accuracy": 1.0,
+      "top3_accuracy": 1.0
+    },
+    "rotate_m5": {
+      "total": 25,
+      "top1_correct": 25,
+      "top3_correct": 25,
+      "top1_accuracy": 1.0,
+      "top3_accuracy": 1.0
+    },
+    "rotate_p5": {
+      "total": 25,
+      "top1_correct": 25,
+      "top3_correct": 25,
+      "top1_accuracy": 1.0,
+      "top3_accuracy": 1.0
+    }
+  }
+}

@@ -14,6 +14,7 @@ from .preprocessing import (
 )
 from .dataset import build_dataset
 from .augmentation import generate_queries
+from .matching import run_orb_experiment
 from .training import train
 
 
@@ -363,4 +364,70 @@ def augmentation_command() -> None:
         "Queries geradas",
         processed,
         failed,
+    )
+
+def orb_command() -> None:
+    config = _load_command_config(
+        "Executa identificação com ORB e BFMatcher."
+    )
+
+    paths = config["paths"]
+
+    orb_config = (
+        config
+        .get("matching", {})
+        .get("orb", {})
+        or {}
+    )
+
+    summary = run_orb_experiment(
+        gallery_dir=Path(
+            paths["gallery_dir"]
+        ),
+        queries_dir=Path(
+            paths["queries_dir"]
+        ),
+        reports_dir=(
+            Path(paths["reports_dir"])
+            / "orb"
+        ),
+        nfeatures=int(
+            orb_config.get(
+                "nfeatures",
+                2000,
+            )
+        ),
+        ratio_threshold=float(
+            orb_config.get(
+                "ratio_threshold",
+                0.75,
+            )
+        ),
+        foreground_threshold=int(
+            orb_config.get(
+                "foreground_threshold",
+                5,
+            )
+        ),
+        mask_erode_kernel=int(
+            orb_config.get(
+                "mask_erode_kernel",
+                5,
+            )
+        ),
+    )
+
+    print(
+        f"Queries avaliadas: "
+        f"{summary['evaluated_queries']}"
+    )
+
+    print(
+        f"Top-1: "
+        f"{summary['top1_accuracy']:.2%}"
+    )
+
+    print(
+        f"Top-3: "
+        f"{summary['top3_accuracy']:.2%}"
     )

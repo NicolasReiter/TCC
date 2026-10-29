@@ -14,6 +14,8 @@ src/sapo_identification/data.py
 src/sapo_identification/dataset.py
 src/sapo_identification/inference.py
 src/sapo_identification/training.py
+src/sapo_identification/matching/__init__.py
+src/sapo_identification/matching/orb.py
 src/sapo_identification/preprocessing/__init__.py
 src/sapo_identification/preprocessing/abdomen.py
 src/sapo_identification/preprocessing/crop.py
