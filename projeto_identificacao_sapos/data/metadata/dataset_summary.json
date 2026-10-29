@@ -9,10 +9,10 @@
   "transformations": [
     "rotate_m5",
     "rotate_p5",
-    "brightness_085",
-    "brightness_115",
-    "contrast_085",
-    "contrast_115",
+    "brightness_080",
+    "brightness_120",
+    "contrast_080",
+    "contrast_120",
     "blur"
   ]
 }

@@ -60,14 +60,14 @@ augmentation:
     - 5
 
   brightness_factors:
-    - 0.85
-    - 1.15
+    - 0.80
+    - 1.20
 
   contrast_factors:
-    - 0.85
-    - 1.15
+    - 0.80
+    - 1.20
 
-  blur_kernel: 3
+  blur_kernel: 5
 
 training:
   epochs: 10
