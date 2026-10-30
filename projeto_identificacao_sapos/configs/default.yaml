@@ -76,6 +76,12 @@ matching:
     foreground_threshold: 5
     mask_erode_kernel: 5
 
+  sift:
+    nfeatures: 2000
+    ratio_threshold: 0.75
+    foreground_threshold: 5
+    mask_erode_kernel: 5
+
 training:
   epochs: 10
   batch_size: 16

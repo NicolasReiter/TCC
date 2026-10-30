@@ -14,7 +14,10 @@ from .preprocessing import (
 )
 from .dataset import build_dataset
 from .augmentation import generate_queries
-from .matching import run_orb_experiment
+from .matching import (
+    run_orb_experiment,
+    run_sift_experiment,
+)
 from .training import train
 
 
@@ -411,6 +414,72 @@ def orb_command() -> None:
         ),
         mask_erode_kernel=int(
             orb_config.get(
+                "mask_erode_kernel",
+                5,
+            )
+        ),
+    )
+
+    print(
+        f"Queries avaliadas: "
+        f"{summary['evaluated_queries']}"
+    )
+
+    print(
+        f"Top-1: "
+        f"{summary['top1_accuracy']:.2%}"
+    )
+
+    print(
+        f"Top-3: "
+        f"{summary['top3_accuracy']:.2%}"
+    )
+
+def sift_command() -> None:
+    config = _load_command_config(
+        "Executa identificação com SIFT e BFMatcher."
+    )
+
+    paths = config["paths"]
+
+    sift_config = (
+        config
+        .get("matching", {})
+        .get("sift", {})
+        or {}
+    )
+
+    summary = run_sift_experiment(
+        gallery_dir=Path(
+            paths["gallery_dir"]
+        ),
+        queries_dir=Path(
+            paths["queries_dir"]
+        ),
+        reports_dir=(
+            Path(paths["reports_dir"])
+            / "sift"
+        ),
+        nfeatures=int(
+            sift_config.get(
+                "nfeatures",
+                2000,
+            )
+        ),
+        ratio_threshold=float(
+            sift_config.get(
+                "ratio_threshold",
+                0.75,
+            )
+        ),
+        foreground_threshold=int(
+            sift_config.get(
+                "foreground_threshold",
+                5,
+            )
+        ),
+        mask_erode_kernel=int(
+            sift_config.get(
                 "mask_erode_kernel",
                 5,
             )
