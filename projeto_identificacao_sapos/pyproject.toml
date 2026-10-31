@@ -39,6 +39,7 @@ sapo-dataset = "sapo_identification.cli:dataset_command"
 sapo-augment = "sapo_identification.cli:augmentation_command"
 sapo-orb = "sapo_identification.cli:orb_command"
 sapo-sift = "sapo_identification.cli:sift_command"
+sapo-deep = "sapo_identification.cli:deep_embedding_command"
 
 [tool.setuptools.packages.find]
 where = ["src"]

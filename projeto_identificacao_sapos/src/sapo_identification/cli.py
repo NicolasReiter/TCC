@@ -17,6 +17,7 @@ from .augmentation import generate_queries
 from .matching import (
     run_orb_experiment,
     run_sift_experiment,
+    run_deep_embedding_experiment,
 )
 from .training import train
 
@@ -484,6 +485,67 @@ def sift_command() -> None:
                 5,
             )
         ),
+    )
+
+    print(
+        f"Queries avaliadas: "
+        f"{summary['evaluated_queries']}"
+    )
+
+    print(
+        f"Top-1: "
+        f"{summary['top1_accuracy']:.2%}"
+    )
+
+    print(
+        f"Top-3: "
+        f"{summary['top3_accuracy']:.2%}"
+    )
+
+def deep_embedding_command() -> None:
+    config = _load_command_config(
+        "Executa identificação com "
+        "ResNet-18 Deep Embedding."
+    )
+
+    paths = config["paths"]
+
+    deep_config = (
+        config
+        .get("matching", {})
+        .get(
+            "deep_embedding",
+            {},
+        )
+        or {}
+    )
+
+    summary = (
+        run_deep_embedding_experiment(
+            gallery_dir=Path(
+                paths["gallery_dir"]
+            ),
+            queries_dir=Path(
+                paths["queries_dir"]
+            ),
+            reports_dir=(
+                Path(
+                    paths["reports_dir"]
+                )
+                / "deep_embedding"
+            ),
+            device=str(
+                deep_config.get(
+                    "device",
+                    "auto",
+                )
+            ),
+        )
+    )
+
+    print(
+        f"Dispositivo: "
+        f"{summary['device']}"
     )
 
     print(

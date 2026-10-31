@@ -3,6 +3,7 @@ sapo-abdomen = sapo_identification.cli:abdomen_command
 sapo-augment = sapo_identification.cli:augmentation_command
 sapo-crop = sapo_identification.cli:crop_command
 sapo-dataset = sapo_identification.cli:dataset_command
+sapo-deep = sapo_identification.cli:deep_embedding_command
 sapo-grayscale = sapo_identification.cli:grayscale_command
 sapo-orb = sapo_identification.cli:orb_command
 sapo-predict = sapo_identification.cli:predict_command

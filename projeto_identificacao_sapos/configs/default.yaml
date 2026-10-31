@@ -82,6 +82,9 @@ matching:
     foreground_threshold: 5
     mask_erode_kernel: 5
 
+  deep_embedding:
+    device: auto
+
 training:
   epochs: 10
   batch_size: 16
