@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import csv
-import json
 from pathlib import Path
 
 import torch
@@ -14,22 +12,14 @@ from torchvision.models import (
 )
 
 from ..data import list_images
-
-
-def _extract_identity(
-    image_path: Path,
-) -> tuple[str, str]:
-    parts = image_path.stem.split("__", 1)
-
-    individual_id = parts[0].upper()
-
-    transformation = (
-        parts[1]
-        if len(parts) > 1
-        else "original"
-    )
-
-    return individual_id, transformation
+from ..evaluation import (
+    evaluate_ranking,
+    finalize_transformation_results,
+    update_transformation_results,
+    write_csv,
+    write_json,
+)
+from .common import extract_identity
 
 
 def _select_device(
@@ -178,11 +168,6 @@ def run_deep_embedding_experiment(
             "Nenhuma query encontrada."
         )
 
-    report_root.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
     selected_device = (
         _select_device(
             device
@@ -203,6 +188,16 @@ def run_deep_embedding_experiment(
         individual_id = (
             image_path.stem.upper()
         )
+
+        if (
+            individual_id
+            in gallery_embeddings
+        ):
+            raise ValueError(
+                "Indivíduo duplicado "
+                "na galeria: "
+                f"{individual_id}"
+            )
 
         embedding = (
             _extract_embedding(
@@ -230,9 +225,21 @@ def run_deep_embedding_experiment(
         (
             expected_id,
             transformation,
-        ) = _extract_identity(
+        ) = extract_identity(
             query_path
         )
+
+        if (
+            expected_id
+            not in gallery_embeddings
+        ):
+            print(
+                "Referência não encontrada "
+                f"para: {query_path.name}"
+            )
+
+            failed_queries += 1
+            continue
 
         try:
             query_embedding = (
@@ -289,7 +296,10 @@ def run_deep_embedding_experiment(
             )
         )
 
-        for rank, result in enumerate(
+        for (
+            rank,
+            result,
+        ) in enumerate(
             rankings,
             start=1,
         ):
@@ -318,59 +328,34 @@ def run_deep_embedding_experiment(
                 }
             )
 
-        predicted_top1 = (
-            rankings[0][
-                "candidate_id"
-            ]
-        )
-
-        top3 = [
-            result["candidate_id"]
-            for result in rankings[:3]
-        ]
-
-        correct_top1 = (
-            predicted_top1
-            == expected_id
-        )
-
-        correct_top3 = (
-            expected_id in top3
-        )
-
-        top1_correct += int(
-            correct_top1
-        )
-
-        top3_correct += int(
-            correct_top3
-        )
-
-        transformation_data = (
-            transformation_results.setdefault(
-                transformation,
-                {
-                    "total": 0,
-                    "top1_correct": 0,
-                    "top3_correct": 0,
-                },
+        evaluation = (
+            evaluate_ranking(
+                rankings,
+                expected_id,
             )
         )
 
-        transformation_data[
-            "total"
-        ] += 1
-
-        transformation_data[
-            "top1_correct"
-        ] += int(
-            correct_top1
+        top1_correct += int(
+            evaluation[
+                "top1_correct"
+            ]
         )
 
-        transformation_data[
-            "top3_correct"
-        ] += int(
-            correct_top3
+        top3_correct += int(
+            evaluation[
+                "top3_correct"
+            ]
+        )
+
+        update_transformation_results(
+            transformation_results,
+            transformation,
+            evaluation[
+                "top1_correct"
+            ],
+            evaluation[
+                "top3_correct"
+            ],
         )
 
         predictions.append(
@@ -385,16 +370,24 @@ def run_deep_embedding_experiment(
                     transformation
                 ),
                 "predicted_top1": (
-                    predicted_top1
+                    evaluation[
+                        "predicted_top1"
+                    ]
                 ),
                 "top1_correct": (
-                    correct_top1
+                    evaluation[
+                        "top1_correct"
+                    ]
                 ),
-                "top3": (
-                    "|".join(top3)
+                "top3": "|".join(
+                    evaluation[
+                        "top3"
+                    ]
                 ),
                 "top3_correct": (
-                    correct_top3
+                    evaluation[
+                        "top3_correct"
+                    ]
                 ),
                 "best_similarity": (
                     rankings[0][
@@ -408,24 +401,9 @@ def run_deep_embedding_experiment(
         predictions
     )
 
-    for data in (
-        transformation_results.values()
-    ):
-        total = data["total"]
-
-        data["top1_accuracy"] = (
-            data["top1_correct"]
-            / total
-            if total
-            else 0.0
-        )
-
-        data["top3_accuracy"] = (
-            data["top3_correct"]
-            / total
-            if total
-            else 0.0
-        )
+    finalize_transformation_results(
+        transformation_results
+    )
 
     summary = {
         "method": (
@@ -435,9 +413,7 @@ def run_deep_embedding_experiment(
         "weights": (
             "ResNet18_Weights.DEFAULT"
         ),
-        "similarity": (
-            "cosine"
-        ),
+        "similarity": "cosine",
         "embedding_dim": (
             embedding_dim
         ),
@@ -477,78 +453,40 @@ def run_deep_embedding_experiment(
         ),
     }
 
-    ranking_path = (
+    write_csv(
         report_root
-        / "deep_rankings.csv"
+        / "deep_rankings.csv",
+        [
+            "query",
+            "expected_id",
+            "transformation",
+            "rank",
+            "candidate_id",
+            "similarity",
+        ],
+        ranking_rows,
     )
 
-    prediction_path = (
+    write_csv(
         report_root
-        / "deep_predictions.csv"
+        / "deep_predictions.csv",
+        [
+            "query",
+            "expected_id",
+            "transformation",
+            "predicted_top1",
+            "top1_correct",
+            "top3",
+            "top3_correct",
+            "best_similarity",
+        ],
+        predictions,
     )
 
-    summary_path = (
+    write_json(
         report_root
-        / "deep_summary.json"
+        / "deep_summary.json",
+        summary,
     )
-
-    with ranking_path.open(
-        "w",
-        encoding="utf-8",
-        newline="",
-    ) as file:
-        writer = csv.DictWriter(
-            file,
-            fieldnames=[
-                "query",
-                "expected_id",
-                "transformation",
-                "rank",
-                "candidate_id",
-                "similarity",
-            ],
-        )
-
-        writer.writeheader()
-
-        writer.writerows(
-            ranking_rows
-        )
-
-    with prediction_path.open(
-        "w",
-        encoding="utf-8",
-        newline="",
-    ) as file:
-        writer = csv.DictWriter(
-            file,
-            fieldnames=[
-                "query",
-                "expected_id",
-                "transformation",
-                "predicted_top1",
-                "top1_correct",
-                "top3",
-                "top3_correct",
-                "best_similarity",
-            ],
-        )
-
-        writer.writeheader()
-
-        writer.writerows(
-            predictions
-        )
-
-    with summary_path.open(
-        "w",
-        encoding="utf-8",
-    ) as file:
-        json.dump(
-            summary,
-            file,
-            ensure_ascii=False,
-            indent=2,
-        )
 
     return summary

@@ -10,7 +10,6 @@ import numpy as np
 
 from .data import list_images
 
-
 MANIFEST_FIELDS = [
     "individual_id",
     "species",

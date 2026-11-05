@@ -1,25 +1,21 @@
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 
-from .config import load_config, set_seed
-from .inference import predict_image
+from .augmentation import generate_queries
+from .config import load_config
+from .dataset import build_dataset
+from .matching import (
+    run_deep_embedding_experiment,
+    run_orb_experiment,
+    run_sift_experiment,
+)
 from .preprocessing import (
-    convert_to_grayscale,
     crop_frog_body,
     extract_abdomen_roi,
     identify_abdomen_border,
 )
-from .dataset import build_dataset
-from .augmentation import generate_queries
-from .matching import (
-    run_orb_experiment,
-    run_sift_experiment,
-    run_deep_embedding_experiment,
-)
-from .training import train
 
 
 def _load_command_config(
@@ -58,62 +54,28 @@ def _print_result(
         )
 
 
-def train_command() -> None:
-    config = _load_command_config(
-        "Treina o identificador de sapos."
-    )
-
-    set_seed(
-        int(config.get("seed", 42))
-    )
-
-    checkpoint = train(config)
+def _print_matching_summary(
+    summary: dict,
+) -> None:
+    if "device" in summary:
+        print(
+            f"Dispositivo: "
+            f"{summary['device']}"
+        )
 
     print(
-        f"Checkpoint salvo em: "
-        f"{checkpoint}"
-    )
-
-
-def predict_command() -> None:
-    parser = argparse.ArgumentParser(
-        description=(
-            "Identifica um sapo em uma imagem."
-        )
-    )
-
-    parser.add_argument(
-        "--model",
-        required=True,
-        type=Path,
-    )
-
-    parser.add_argument(
-        "--image",
-        required=True,
-        type=Path,
-    )
-
-    parser.add_argument(
-        "--threshold",
-        type=float,
-        default=0.70,
-    )
-
-    args = parser.parse_args()
-
-    result = predict_image(
-        args.model,
-        args.image,
-        args.threshold,
+        f"Queries avaliadas: "
+        f"{summary['evaluated_queries']}"
     )
 
     print(
-        json.dumps(
-            result,
-            ensure_ascii=False,
-            indent=2,
-        )
+        f"Top-1: "
+        f"{summary['top1_accuracy']:.2%}"
+    )
+
+    print(
+        f"Top-3: "
+        f"{summary['top3_accuracy']:.2%}"
     )
 
 
@@ -157,29 +119,6 @@ def crop_command() -> None:
         failed,
     )
 
-
-def grayscale_command() -> None:
-    config = _load_command_config(
-        "Converte imagens para escala de cinza."
-    )
-
-    paths = config["paths"]
-
-    processed = convert_to_grayscale(
-        input_dir=Path(
-            paths["cropped_data_dir"]
-        ),
-        output_dir=Path(
-            paths["grayscale_data_dir"]
-        ),
-    )
-
-    _print_result(
-        "Conversão concluída",
-        processed,
-    )
-
-
 def abdomen_command() -> None:
     config = _load_command_config(
         "Identifica a região abdominal dos sapos."
@@ -222,7 +161,12 @@ def abdomen_command() -> None:
 
     parameters = {
         key: (
-            int(abdomen_config.get(key, default))
+            int(
+                abdomen_config.get(
+                    key,
+                    default,
+                )
+            )
             if key in integer_parameters
             else float(
                 abdomen_config.get(
@@ -255,6 +199,7 @@ def abdomen_command() -> None:
         failed,
     )
 
+
 def roi_command() -> None:
     config = _load_command_config(
         "Extrai a região abdominal dos sapos."
@@ -262,16 +207,18 @@ def roi_command() -> None:
 
     paths = config["paths"]
 
-    processed, failed = extract_abdomen_roi(
-        input_dir=Path(
-            paths["cropped_data_dir"]
-        ),
-        mask_dir=Path(
-            paths["abdomen_mask_dir"]
-        ),
-        output_dir=Path(
-            paths["abdomen_roi_dir"]
-        ),
+    processed, failed = (
+        extract_abdomen_roi(
+            input_dir=Path(
+                paths["cropped_data_dir"]
+            ),
+            mask_dir=Path(
+                paths["abdomen_mask_dir"]
+            ),
+            output_dir=Path(
+                paths["abdomen_roi_dir"]
+            ),
+        )
     )
 
     _print_result(
@@ -279,6 +226,7 @@ def roi_command() -> None:
         processed,
         failed,
     )
+
 
 def dataset_command() -> None:
     config = _load_command_config(
@@ -297,14 +245,17 @@ def dataset_command() -> None:
         metadata_dir=Path(
             paths["metadata_dir"]
         ),
-        species="Melanophryniscus spectabilis",
+        species=(
+            "Melanophryniscus spectabilis"
+        ),
     )
 
     _print_result(
         "Dataset organizado",
         processed,
         failed,
-    )    
+    )
+
 
 def augmentation_command() -> None:
     config = _load_command_config(
@@ -314,13 +265,17 @@ def augmentation_command() -> None:
     paths = config["paths"]
 
     augmentation_config = (
-        config.get("augmentation", {})
+        config.get(
+            "augmentation",
+            {},
+        )
         or {}
     )
 
     rotation_angles = tuple(
         float(value)
-        for value in augmentation_config.get(
+        for value
+        in augmentation_config.get(
             "rotation_angles",
             [-5, 5],
         )
@@ -328,7 +283,8 @@ def augmentation_command() -> None:
 
     brightness_factors = tuple(
         float(value)
-        for value in augmentation_config.get(
+        for value
+        in augmentation_config.get(
             "brightness_factors",
             [0.85, 1.15],
         )
@@ -336,7 +292,8 @@ def augmentation_command() -> None:
 
     contrast_factors = tuple(
         float(value)
-        for value in augmentation_config.get(
+        for value
+        in augmentation_config.get(
             "contrast_factors",
             [0.85, 1.15],
         )
@@ -352,10 +309,18 @@ def augmentation_command() -> None:
         metadata_dir=Path(
             paths["metadata_dir"]
         ),
-        species="Melanophryniscus spectabilis",
-        rotation_angles=rotation_angles,
-        brightness_factors=brightness_factors,
-        contrast_factors=contrast_factors,
+        species=(
+            "Melanophryniscus spectabilis"
+        ),
+        rotation_angles=(
+            rotation_angles
+        ),
+        brightness_factors=(
+            brightness_factors
+        ),
+        contrast_factors=(
+            contrast_factors
+        ),
         blur_kernel=int(
             augmentation_config.get(
                 "blur_kernel",
@@ -370,6 +335,7 @@ def augmentation_command() -> None:
         failed,
     )
 
+
 def orb_command() -> None:
     config = _load_command_config(
         "Executa identificação com ORB e BFMatcher."
@@ -378,9 +344,14 @@ def orb_command() -> None:
     paths = config["paths"]
 
     orb_config = (
-        config
-        .get("matching", {})
-        .get("orb", {})
+        config.get(
+            "matching",
+            {},
+        )
+        .get(
+            "orb",
+            {},
+        )
         or {}
     )
 
@@ -392,7 +363,9 @@ def orb_command() -> None:
             paths["queries_dir"]
         ),
         reports_dir=(
-            Path(paths["reports_dir"])
+            Path(
+                paths["reports_dir"]
+            )
             / "orb"
         ),
         nfeatures=int(
@@ -421,20 +394,10 @@ def orb_command() -> None:
         ),
     )
 
-    print(
-        f"Queries avaliadas: "
-        f"{summary['evaluated_queries']}"
+    _print_matching_summary(
+        summary
     )
 
-    print(
-        f"Top-1: "
-        f"{summary['top1_accuracy']:.2%}"
-    )
-
-    print(
-        f"Top-3: "
-        f"{summary['top3_accuracy']:.2%}"
-    )
 
 def sift_command() -> None:
     config = _load_command_config(
@@ -444,9 +407,14 @@ def sift_command() -> None:
     paths = config["paths"]
 
     sift_config = (
-        config
-        .get("matching", {})
-        .get("sift", {})
+        config.get(
+            "matching",
+            {},
+        )
+        .get(
+            "sift",
+            {},
+        )
         or {}
     )
 
@@ -458,7 +426,9 @@ def sift_command() -> None:
             paths["queries_dir"]
         ),
         reports_dir=(
-            Path(paths["reports_dir"])
+            Path(
+                paths["reports_dir"]
+            )
             / "sift"
         ),
         nfeatures=int(
@@ -487,20 +457,10 @@ def sift_command() -> None:
         ),
     )
 
-    print(
-        f"Queries avaliadas: "
-        f"{summary['evaluated_queries']}"
+    _print_matching_summary(
+        summary
     )
 
-    print(
-        f"Top-1: "
-        f"{summary['top1_accuracy']:.2%}"
-    )
-
-    print(
-        f"Top-3: "
-        f"{summary['top3_accuracy']:.2%}"
-    )
 
 def deep_embedding_command() -> None:
     config = _load_command_config(
@@ -511,8 +471,10 @@ def deep_embedding_command() -> None:
     paths = config["paths"]
 
     deep_config = (
-        config
-        .get("matching", {})
+        config.get(
+            "matching",
+            {},
+        )
         .get(
             "deep_embedding",
             {},
@@ -543,22 +505,6 @@ def deep_embedding_command() -> None:
         )
     )
 
-    print(
-        f"Dispositivo: "
-        f"{summary['device']}"
-    )
-
-    print(
-        f"Queries avaliadas: "
-        f"{summary['evaluated_queries']}"
-    )
-
-    print(
-        f"Top-1: "
-        f"{summary['top1_accuracy']:.2%}"
-    )
-
-    print(
-        f"Top-3: "
-        f"{summary['top3_accuracy']:.2%}"
+    _print_matching_summary(
+        summary
     )

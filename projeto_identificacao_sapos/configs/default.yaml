@@ -1,9 +1,6 @@
-seed: 42
-
 paths:
   raw_data_dir: data/raw
   cropped_data_dir: data/interim/cropped
-  grayscale_data_dir: data/interim/grayscale
   abdomen_border_dir: data/interim/abdomen_border
   abdomen_mask_dir: data/interim/abdomen_mask
   abdomen_roi_dir: data/interim/abdomen_roi
@@ -13,8 +10,6 @@ paths:
   gallery_dir: data/processed/gallery
   queries_dir: data/processed/queries
 
-  data_dir: data/processed
-  output_dir: models
   reports_dir: reports
 
 preprocessing:
@@ -50,10 +45,6 @@ preprocessing:
     center_anchor_strength: 0.55
     max_center_deviation_ratio: 0.08
 
-image:
-  size: 448
-  validation_split: 0.2
-
 augmentation:
   rotation_angles:
     - -5
@@ -84,11 +75,3 @@ matching:
 
   deep_embedding:
     device: auto
-
-training:
-  epochs: 10
-  batch_size: 16
-  learning_rate: 0.0001
-  num_workers: 2
-  pretrained: true
-  confidence_threshold: 0.70

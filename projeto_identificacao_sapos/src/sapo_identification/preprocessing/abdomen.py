@@ -379,6 +379,7 @@ def identify_abdomen_border(
             rows,
             centers,
             radii,
+            strict=True,
         ):
             relative_y = (
                 (row_y - start_y)
