@@ -13,6 +13,7 @@ dependencies = [
     "pillow>=10.0",
     "pyyaml>=6.0",
     "opencv-python>=4.10",
+    "matplotlib>=3.8",
 ]
 
 [project.optional-dependencies]
@@ -34,6 +35,7 @@ sapo-augment = "sapo_identification.cli:augmentation_command"
 sapo-orb = "sapo_identification.cli:orb_command"
 sapo-sift = "sapo_identification.cli:sift_command"
 sapo-deep = "sapo_identification.cli:deep_embedding_command"
+sapo-evaluate = "sapo_identification.cli:final_evaluation_command"
 
 [tool.setuptools.packages.find]
 where = ["src"]

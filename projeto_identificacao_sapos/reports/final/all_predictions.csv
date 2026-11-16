@@ -1,0 +1,526 @@
+method,query,expected_id,transformation,predicted_top1,top1_correct,top3_correct
+ORB,FURB_14052__blur.png,FURB_14052,blur,FURB_14052,True,True
+ORB,FURB_14052__brightness_080.png,FURB_14052,brightness_080,FURB_14052,True,True
+ORB,FURB_14052__brightness_120.png,FURB_14052,brightness_120,FURB_14052,True,True
+ORB,FURB_14052__contrast_080.png,FURB_14052,contrast_080,FURB_14052,True,True
+ORB,FURB_14052__contrast_120.png,FURB_14052,contrast_120,FURB_14052,True,True
+ORB,FURB_14052__rotate_m5.png,FURB_14052,rotate_m5,FURB_14052,True,True
+ORB,FURB_14052__rotate_p5.png,FURB_14052,rotate_p5,FURB_14052,True,True
+ORB,FURB_14053__blur.png,FURB_14053,blur,FURB_14053,True,True
+ORB,FURB_14053__brightness_080.png,FURB_14053,brightness_080,FURB_14053,True,True
+ORB,FURB_14053__brightness_120.png,FURB_14053,brightness_120,FURB_14053,True,True
+ORB,FURB_14053__contrast_080.png,FURB_14053,contrast_080,FURB_14053,True,True
+ORB,FURB_14053__contrast_120.png,FURB_14053,contrast_120,FURB_14053,True,True
+ORB,FURB_14053__rotate_m5.png,FURB_14053,rotate_m5,FURB_14053,True,True
+ORB,FURB_14053__rotate_p5.png,FURB_14053,rotate_p5,FURB_14053,True,True
+ORB,FURB_14054__blur.png,FURB_14054,blur,FURB_14054,True,True
+ORB,FURB_14054__brightness_080.png,FURB_14054,brightness_080,FURB_14054,True,True
+ORB,FURB_14054__brightness_120.png,FURB_14054,brightness_120,FURB_14054,True,True
+ORB,FURB_14054__contrast_080.png,FURB_14054,contrast_080,FURB_14054,True,True
+ORB,FURB_14054__contrast_120.png,FURB_14054,contrast_120,FURB_14054,True,True
+ORB,FURB_14054__rotate_m5.png,FURB_14054,rotate_m5,FURB_14054,True,True
+ORB,FURB_14054__rotate_p5.png,FURB_14054,rotate_p5,FURB_14054,True,True
+ORB,FURB_14056__blur.png,FURB_14056,blur,FURB_14056,True,True
+ORB,FURB_14056__brightness_080.png,FURB_14056,brightness_080,FURB_14056,True,True
+ORB,FURB_14056__brightness_120.png,FURB_14056,brightness_120,FURB_14056,True,True
+ORB,FURB_14056__contrast_080.png,FURB_14056,contrast_080,FURB_14056,True,True
+ORB,FURB_14056__contrast_120.png,FURB_14056,contrast_120,FURB_14056,True,True
+ORB,FURB_14056__rotate_m5.png,FURB_14056,rotate_m5,FURB_14056,True,True
+ORB,FURB_14056__rotate_p5.png,FURB_14056,rotate_p5,FURB_14056,True,True
+ORB,FURB_14082__blur.png,FURB_14082,blur,FURB_14082,True,True
+ORB,FURB_14082__brightness_080.png,FURB_14082,brightness_080,FURB_14082,True,True
+ORB,FURB_14082__brightness_120.png,FURB_14082,brightness_120,FURB_14082,True,True
+ORB,FURB_14082__contrast_080.png,FURB_14082,contrast_080,FURB_14082,True,True
+ORB,FURB_14082__contrast_120.png,FURB_14082,contrast_120,FURB_14082,True,True
+ORB,FURB_14082__rotate_m5.png,FURB_14082,rotate_m5,FURB_14082,True,True
+ORB,FURB_14082__rotate_p5.png,FURB_14082,rotate_p5,FURB_14082,True,True
+ORB,FURB_14083__blur.png,FURB_14083,blur,FURB_14083,True,True
+ORB,FURB_14083__brightness_080.png,FURB_14083,brightness_080,FURB_14083,True,True
+ORB,FURB_14083__brightness_120.png,FURB_14083,brightness_120,FURB_14083,True,True
+ORB,FURB_14083__contrast_080.png,FURB_14083,contrast_080,FURB_14083,True,True
+ORB,FURB_14083__contrast_120.png,FURB_14083,contrast_120,FURB_14083,True,True
+ORB,FURB_14083__rotate_m5.png,FURB_14083,rotate_m5,FURB_14083,True,True
+ORB,FURB_14083__rotate_p5.png,FURB_14083,rotate_p5,FURB_14083,True,True
+ORB,FURB_14084__blur.png,FURB_14084,blur,FURB_14084,True,True
+ORB,FURB_14084__brightness_080.png,FURB_14084,brightness_080,FURB_14084,True,True
+ORB,FURB_14084__brightness_120.png,FURB_14084,brightness_120,FURB_14084,True,True
+ORB,FURB_14084__contrast_080.png,FURB_14084,contrast_080,FURB_14084,True,True
+ORB,FURB_14084__contrast_120.png,FURB_14084,contrast_120,FURB_14084,True,True
+ORB,FURB_14084__rotate_m5.png,FURB_14084,rotate_m5,FURB_14084,True,True
+ORB,FURB_14084__rotate_p5.png,FURB_14084,rotate_p5,FURB_14084,True,True
+ORB,FURB_14085__blur.png,FURB_14085,blur,FURB_14085,True,True
+ORB,FURB_14085__brightness_080.png,FURB_14085,brightness_080,FURB_14085,True,True
+ORB,FURB_14085__brightness_120.png,FURB_14085,brightness_120,FURB_14085,True,True
+ORB,FURB_14085__contrast_080.png,FURB_14085,contrast_080,FURB_14085,True,True
+ORB,FURB_14085__contrast_120.png,FURB_14085,contrast_120,FURB_14085,True,True
+ORB,FURB_14085__rotate_m5.png,FURB_14085,rotate_m5,FURB_14085,True,True
+ORB,FURB_14085__rotate_p5.png,FURB_14085,rotate_p5,FURB_14085,True,True
+ORB,FURB_14086__blur.png,FURB_14086,blur,FURB_14086,True,True
+ORB,FURB_14086__brightness_080.png,FURB_14086,brightness_080,FURB_14086,True,True
+ORB,FURB_14086__brightness_120.png,FURB_14086,brightness_120,FURB_14086,True,True
+ORB,FURB_14086__contrast_080.png,FURB_14086,contrast_080,FURB_14086,True,True
+ORB,FURB_14086__contrast_120.png,FURB_14086,contrast_120,FURB_14086,True,True
+ORB,FURB_14086__rotate_m5.png,FURB_14086,rotate_m5,FURB_14086,True,True
+ORB,FURB_14086__rotate_p5.png,FURB_14086,rotate_p5,FURB_14086,True,True
+ORB,FURB_14184__blur.png,FURB_14184,blur,FURB_14184,True,True
+ORB,FURB_14184__brightness_080.png,FURB_14184,brightness_080,FURB_14184,True,True
+ORB,FURB_14184__brightness_120.png,FURB_14184,brightness_120,FURB_14184,True,True
+ORB,FURB_14184__contrast_080.png,FURB_14184,contrast_080,FURB_14184,True,True
+ORB,FURB_14184__contrast_120.png,FURB_14184,contrast_120,FURB_14184,True,True
+ORB,FURB_14184__rotate_m5.png,FURB_14184,rotate_m5,FURB_14184,True,True
+ORB,FURB_14184__rotate_p5.png,FURB_14184,rotate_p5,FURB_14184,True,True
+ORB,FURB_14185__blur.png,FURB_14185,blur,FURB_14185,True,True
+ORB,FURB_14185__brightness_080.png,FURB_14185,brightness_080,FURB_14185,True,True
+ORB,FURB_14185__brightness_120.png,FURB_14185,brightness_120,FURB_14185,True,True
+ORB,FURB_14185__contrast_080.png,FURB_14185,contrast_080,FURB_14185,True,True
+ORB,FURB_14185__contrast_120.png,FURB_14185,contrast_120,FURB_14185,True,True
+ORB,FURB_14185__rotate_m5.png,FURB_14185,rotate_m5,FURB_14185,True,True
+ORB,FURB_14185__rotate_p5.png,FURB_14185,rotate_p5,FURB_14185,True,True
+ORB,FURB_3821__blur.png,FURB_3821,blur,FURB_3821,True,True
+ORB,FURB_3821__brightness_080.png,FURB_3821,brightness_080,FURB_3821,True,True
+ORB,FURB_3821__brightness_120.png,FURB_3821,brightness_120,FURB_3821,True,True
+ORB,FURB_3821__contrast_080.png,FURB_3821,contrast_080,FURB_3821,True,True
+ORB,FURB_3821__contrast_120.png,FURB_3821,contrast_120,FURB_3821,True,True
+ORB,FURB_3821__rotate_m5.png,FURB_3821,rotate_m5,FURB_3821,True,True
+ORB,FURB_3821__rotate_p5.png,FURB_3821,rotate_p5,FURB_3821,True,True
+ORB,FURB_3905__blur.png,FURB_3905,blur,FURB_3905,True,True
+ORB,FURB_3905__brightness_080.png,FURB_3905,brightness_080,FURB_3905,True,True
+ORB,FURB_3905__brightness_120.png,FURB_3905,brightness_120,FURB_3905,True,True
+ORB,FURB_3905__contrast_080.png,FURB_3905,contrast_080,FURB_3905,True,True
+ORB,FURB_3905__contrast_120.png,FURB_3905,contrast_120,FURB_3905,True,True
+ORB,FURB_3905__rotate_m5.png,FURB_3905,rotate_m5,FURB_3905,True,True
+ORB,FURB_3905__rotate_p5.png,FURB_3905,rotate_p5,FURB_3905,True,True
+ORB,FURB_3913__blur.png,FURB_3913,blur,FURB_3913,True,True
+ORB,FURB_3913__brightness_080.png,FURB_3913,brightness_080,FURB_3913,True,True
+ORB,FURB_3913__brightness_120.png,FURB_3913,brightness_120,FURB_3913,True,True
+ORB,FURB_3913__contrast_080.png,FURB_3913,contrast_080,FURB_3913,True,True
+ORB,FURB_3913__contrast_120.png,FURB_3913,contrast_120,FURB_3913,True,True
+ORB,FURB_3913__rotate_m5.png,FURB_3913,rotate_m5,FURB_3913,True,True
+ORB,FURB_3913__rotate_p5.png,FURB_3913,rotate_p5,FURB_3913,True,True
+ORB,FURB_3914__blur.png,FURB_3914,blur,FURB_3914,True,True
+ORB,FURB_3914__brightness_080.png,FURB_3914,brightness_080,FURB_3914,True,True
+ORB,FURB_3914__brightness_120.png,FURB_3914,brightness_120,FURB_3914,True,True
+ORB,FURB_3914__contrast_080.png,FURB_3914,contrast_080,FURB_3914,True,True
+ORB,FURB_3914__contrast_120.png,FURB_3914,contrast_120,FURB_3914,True,True
+ORB,FURB_3914__rotate_m5.png,FURB_3914,rotate_m5,FURB_3914,True,True
+ORB,FURB_3914__rotate_p5.png,FURB_3914,rotate_p5,FURB_3914,True,True
+ORB,FURB_3915__blur.png,FURB_3915,blur,FURB_3915,True,True
+ORB,FURB_3915__brightness_080.png,FURB_3915,brightness_080,FURB_3915,True,True
+ORB,FURB_3915__brightness_120.png,FURB_3915,brightness_120,FURB_3915,True,True
+ORB,FURB_3915__contrast_080.png,FURB_3915,contrast_080,FURB_3915,True,True
+ORB,FURB_3915__contrast_120.png,FURB_3915,contrast_120,FURB_3915,True,True
+ORB,FURB_3915__rotate_m5.png,FURB_3915,rotate_m5,FURB_3915,True,True
+ORB,FURB_3915__rotate_p5.png,FURB_3915,rotate_p5,FURB_3915,True,True
+ORB,FURB_3918__blur.png,FURB_3918,blur,FURB_3918,True,True
+ORB,FURB_3918__brightness_080.png,FURB_3918,brightness_080,FURB_3918,True,True
+ORB,FURB_3918__brightness_120.png,FURB_3918,brightness_120,FURB_3918,True,True
+ORB,FURB_3918__contrast_080.png,FURB_3918,contrast_080,FURB_3918,True,True
+ORB,FURB_3918__contrast_120.png,FURB_3918,contrast_120,FURB_3918,True,True
+ORB,FURB_3918__rotate_m5.png,FURB_3918,rotate_m5,FURB_3918,True,True
+ORB,FURB_3918__rotate_p5.png,FURB_3918,rotate_p5,FURB_3918,True,True
+ORB,FURB_3919__blur.png,FURB_3919,blur,FURB_3919,True,True
+ORB,FURB_3919__brightness_080.png,FURB_3919,brightness_080,FURB_3919,True,True
+ORB,FURB_3919__brightness_120.png,FURB_3919,brightness_120,FURB_3919,True,True
+ORB,FURB_3919__contrast_080.png,FURB_3919,contrast_080,FURB_3919,True,True
+ORB,FURB_3919__contrast_120.png,FURB_3919,contrast_120,FURB_3919,True,True
+ORB,FURB_3919__rotate_m5.png,FURB_3919,rotate_m5,FURB_3919,True,True
+ORB,FURB_3919__rotate_p5.png,FURB_3919,rotate_p5,FURB_3919,True,True
+ORB,FURB_3923__blur.png,FURB_3923,blur,FURB_3923,True,True
+ORB,FURB_3923__brightness_080.png,FURB_3923,brightness_080,FURB_3923,True,True
+ORB,FURB_3923__brightness_120.png,FURB_3923,brightness_120,FURB_3923,True,True
+ORB,FURB_3923__contrast_080.png,FURB_3923,contrast_080,FURB_3923,True,True
+ORB,FURB_3923__contrast_120.png,FURB_3923,contrast_120,FURB_3923,True,True
+ORB,FURB_3923__rotate_m5.png,FURB_3923,rotate_m5,FURB_3923,True,True
+ORB,FURB_3923__rotate_p5.png,FURB_3923,rotate_p5,FURB_3923,True,True
+ORB,FURB_3924__blur.png,FURB_3924,blur,FURB_3924,True,True
+ORB,FURB_3924__brightness_080.png,FURB_3924,brightness_080,FURB_3924,True,True
+ORB,FURB_3924__brightness_120.png,FURB_3924,brightness_120,FURB_3924,True,True
+ORB,FURB_3924__contrast_080.png,FURB_3924,contrast_080,FURB_3924,True,True
+ORB,FURB_3924__contrast_120.png,FURB_3924,contrast_120,FURB_3924,True,True
+ORB,FURB_3924__rotate_m5.png,FURB_3924,rotate_m5,FURB_3924,True,True
+ORB,FURB_3924__rotate_p5.png,FURB_3924,rotate_p5,FURB_3924,True,True
+ORB,FURB_3925__blur.png,FURB_3925,blur,FURB_3925,True,True
+ORB,FURB_3925__brightness_080.png,FURB_3925,brightness_080,FURB_3925,True,True
+ORB,FURB_3925__brightness_120.png,FURB_3925,brightness_120,FURB_3925,True,True
+ORB,FURB_3925__contrast_080.png,FURB_3925,contrast_080,FURB_3925,True,True
+ORB,FURB_3925__contrast_120.png,FURB_3925,contrast_120,FURB_3925,True,True
+ORB,FURB_3925__rotate_m5.png,FURB_3925,rotate_m5,FURB_3925,True,True
+ORB,FURB_3925__rotate_p5.png,FURB_3925,rotate_p5,FURB_3925,True,True
+ORB,FURB_3926__blur.png,FURB_3926,blur,FURB_3926,True,True
+ORB,FURB_3926__brightness_080.png,FURB_3926,brightness_080,FURB_3926,True,True
+ORB,FURB_3926__brightness_120.png,FURB_3926,brightness_120,FURB_3926,True,True
+ORB,FURB_3926__contrast_080.png,FURB_3926,contrast_080,FURB_3926,True,True
+ORB,FURB_3926__contrast_120.png,FURB_3926,contrast_120,FURB_3926,True,True
+ORB,FURB_3926__rotate_m5.png,FURB_3926,rotate_m5,FURB_3926,True,True
+ORB,FURB_3926__rotate_p5.png,FURB_3926,rotate_p5,FURB_3926,True,True
+ORB,FURB_3927__blur.png,FURB_3927,blur,FURB_3927,True,True
+ORB,FURB_3927__brightness_080.png,FURB_3927,brightness_080,FURB_3927,True,True
+ORB,FURB_3927__brightness_120.png,FURB_3927,brightness_120,FURB_3927,True,True
+ORB,FURB_3927__contrast_080.png,FURB_3927,contrast_080,FURB_3927,True,True
+ORB,FURB_3927__contrast_120.png,FURB_3927,contrast_120,FURB_3927,True,True
+ORB,FURB_3927__rotate_m5.png,FURB_3927,rotate_m5,FURB_3927,True,True
+ORB,FURB_3927__rotate_p5.png,FURB_3927,rotate_p5,FURB_3927,True,True
+ORB,FURB_3928__blur.png,FURB_3928,blur,FURB_3928,True,True
+ORB,FURB_3928__brightness_080.png,FURB_3928,brightness_080,FURB_3928,True,True
+ORB,FURB_3928__brightness_120.png,FURB_3928,brightness_120,FURB_3928,True,True
+ORB,FURB_3928__contrast_080.png,FURB_3928,contrast_080,FURB_3928,True,True
+ORB,FURB_3928__contrast_120.png,FURB_3928,contrast_120,FURB_3928,True,True
+ORB,FURB_3928__rotate_m5.png,FURB_3928,rotate_m5,FURB_3928,True,True
+ORB,FURB_3928__rotate_p5.png,FURB_3928,rotate_p5,FURB_3928,True,True
+ORB,FURB_3930__blur.png,FURB_3930,blur,FURB_3930,True,True
+ORB,FURB_3930__brightness_080.png,FURB_3930,brightness_080,FURB_3930,True,True
+ORB,FURB_3930__brightness_120.png,FURB_3930,brightness_120,FURB_3930,True,True
+ORB,FURB_3930__contrast_080.png,FURB_3930,contrast_080,FURB_3930,True,True
+ORB,FURB_3930__contrast_120.png,FURB_3930,contrast_120,FURB_3930,True,True
+ORB,FURB_3930__rotate_m5.png,FURB_3930,rotate_m5,FURB_3930,True,True
+ORB,FURB_3930__rotate_p5.png,FURB_3930,rotate_p5,FURB_3930,True,True
+SIFT,FURB_14052__blur.png,FURB_14052,blur,FURB_14052,True,True
+SIFT,FURB_14052__brightness_080.png,FURB_14052,brightness_080,FURB_14052,True,True
+SIFT,FURB_14052__brightness_120.png,FURB_14052,brightness_120,FURB_14052,True,True
+SIFT,FURB_14052__contrast_080.png,FURB_14052,contrast_080,FURB_14052,True,True
+SIFT,FURB_14052__contrast_120.png,FURB_14052,contrast_120,FURB_14052,True,True
+SIFT,FURB_14052__rotate_m5.png,FURB_14052,rotate_m5,FURB_14052,True,True
+SIFT,FURB_14052__rotate_p5.png,FURB_14052,rotate_p5,FURB_14052,True,True
+SIFT,FURB_14053__blur.png,FURB_14053,blur,FURB_14053,True,True
+SIFT,FURB_14053__brightness_080.png,FURB_14053,brightness_080,FURB_14053,True,True
+SIFT,FURB_14053__brightness_120.png,FURB_14053,brightness_120,FURB_14053,True,True
+SIFT,FURB_14053__contrast_080.png,FURB_14053,contrast_080,FURB_14053,True,True
+SIFT,FURB_14053__contrast_120.png,FURB_14053,contrast_120,FURB_14053,True,True
+SIFT,FURB_14053__rotate_m5.png,FURB_14053,rotate_m5,FURB_14053,True,True
+SIFT,FURB_14053__rotate_p5.png,FURB_14053,rotate_p5,FURB_14053,True,True
+SIFT,FURB_14054__blur.png,FURB_14054,blur,FURB_14054,True,True
+SIFT,FURB_14054__brightness_080.png,FURB_14054,brightness_080,FURB_14054,True,True
+SIFT,FURB_14054__brightness_120.png,FURB_14054,brightness_120,FURB_14054,True,True
+SIFT,FURB_14054__contrast_080.png,FURB_14054,contrast_080,FURB_14054,True,True
+SIFT,FURB_14054__contrast_120.png,FURB_14054,contrast_120,FURB_14054,True,True
+SIFT,FURB_14054__rotate_m5.png,FURB_14054,rotate_m5,FURB_14054,True,True
+SIFT,FURB_14054__rotate_p5.png,FURB_14054,rotate_p5,FURB_14054,True,True
+SIFT,FURB_14056__blur.png,FURB_14056,blur,FURB_14056,True,True
+SIFT,FURB_14056__brightness_080.png,FURB_14056,brightness_080,FURB_14056,True,True
+SIFT,FURB_14056__brightness_120.png,FURB_14056,brightness_120,FURB_14056,True,True
+SIFT,FURB_14056__contrast_080.png,FURB_14056,contrast_080,FURB_14056,True,True
+SIFT,FURB_14056__contrast_120.png,FURB_14056,contrast_120,FURB_14056,True,True
+SIFT,FURB_14056__rotate_m5.png,FURB_14056,rotate_m5,FURB_14056,True,True
+SIFT,FURB_14056__rotate_p5.png,FURB_14056,rotate_p5,FURB_14056,True,True
+SIFT,FURB_14082__blur.png,FURB_14082,blur,FURB_14082,True,True
+SIFT,FURB_14082__brightness_080.png,FURB_14082,brightness_080,FURB_14082,True,True
+SIFT,FURB_14082__brightness_120.png,FURB_14082,brightness_120,FURB_14082,True,True
+SIFT,FURB_14082__contrast_080.png,FURB_14082,contrast_080,FURB_14082,True,True
+SIFT,FURB_14082__contrast_120.png,FURB_14082,contrast_120,FURB_14082,True,True
+SIFT,FURB_14082__rotate_m5.png,FURB_14082,rotate_m5,FURB_14082,True,True
+SIFT,FURB_14082__rotate_p5.png,FURB_14082,rotate_p5,FURB_14082,True,True
+SIFT,FURB_14083__blur.png,FURB_14083,blur,FURB_14083,True,True
+SIFT,FURB_14083__brightness_080.png,FURB_14083,brightness_080,FURB_14083,True,True
+SIFT,FURB_14083__brightness_120.png,FURB_14083,brightness_120,FURB_14083,True,True
+SIFT,FURB_14083__contrast_080.png,FURB_14083,contrast_080,FURB_14083,True,True
+SIFT,FURB_14083__contrast_120.png,FURB_14083,contrast_120,FURB_14083,True,True
+SIFT,FURB_14083__rotate_m5.png,FURB_14083,rotate_m5,FURB_14083,True,True
+SIFT,FURB_14083__rotate_p5.png,FURB_14083,rotate_p5,FURB_14083,True,True
+SIFT,FURB_14084__blur.png,FURB_14084,blur,FURB_14084,True,True
+SIFT,FURB_14084__brightness_080.png,FURB_14084,brightness_080,FURB_14084,True,True
+SIFT,FURB_14084__brightness_120.png,FURB_14084,brightness_120,FURB_14084,True,True
+SIFT,FURB_14084__contrast_080.png,FURB_14084,contrast_080,FURB_14084,True,True
+SIFT,FURB_14084__contrast_120.png,FURB_14084,contrast_120,FURB_14084,True,True
+SIFT,FURB_14084__rotate_m5.png,FURB_14084,rotate_m5,FURB_14084,True,True
+SIFT,FURB_14084__rotate_p5.png,FURB_14084,rotate_p5,FURB_14084,True,True
+SIFT,FURB_14085__blur.png,FURB_14085,blur,FURB_14085,True,True
+SIFT,FURB_14085__brightness_080.png,FURB_14085,brightness_080,FURB_14085,True,True
+SIFT,FURB_14085__brightness_120.png,FURB_14085,brightness_120,FURB_14085,True,True
+SIFT,FURB_14085__contrast_080.png,FURB_14085,contrast_080,FURB_14085,True,True
+SIFT,FURB_14085__contrast_120.png,FURB_14085,contrast_120,FURB_14085,True,True
+SIFT,FURB_14085__rotate_m5.png,FURB_14085,rotate_m5,FURB_14085,True,True
+SIFT,FURB_14085__rotate_p5.png,FURB_14085,rotate_p5,FURB_14085,True,True
+SIFT,FURB_14086__blur.png,FURB_14086,blur,FURB_14086,True,True
+SIFT,FURB_14086__brightness_080.png,FURB_14086,brightness_080,FURB_14086,True,True
+SIFT,FURB_14086__brightness_120.png,FURB_14086,brightness_120,FURB_14086,True,True
+SIFT,FURB_14086__contrast_080.png,FURB_14086,contrast_080,FURB_14086,True,True
+SIFT,FURB_14086__contrast_120.png,FURB_14086,contrast_120,FURB_14086,True,True
+SIFT,FURB_14086__rotate_m5.png,FURB_14086,rotate_m5,FURB_14086,True,True
+SIFT,FURB_14086__rotate_p5.png,FURB_14086,rotate_p5,FURB_14086,True,True
+SIFT,FURB_14184__blur.png,FURB_14184,blur,FURB_14184,True,True
+SIFT,FURB_14184__brightness_080.png,FURB_14184,brightness_080,FURB_14184,True,True
+SIFT,FURB_14184__brightness_120.png,FURB_14184,brightness_120,FURB_14184,True,True
+SIFT,FURB_14184__contrast_080.png,FURB_14184,contrast_080,FURB_14184,True,True
+SIFT,FURB_14184__contrast_120.png,FURB_14184,contrast_120,FURB_14184,True,True
+SIFT,FURB_14184__rotate_m5.png,FURB_14184,rotate_m5,FURB_14184,True,True
+SIFT,FURB_14184__rotate_p5.png,FURB_14184,rotate_p5,FURB_14184,True,True
+SIFT,FURB_14185__blur.png,FURB_14185,blur,FURB_14185,True,True
+SIFT,FURB_14185__brightness_080.png,FURB_14185,brightness_080,FURB_14185,True,True
+SIFT,FURB_14185__brightness_120.png,FURB_14185,brightness_120,FURB_14185,True,True
+SIFT,FURB_14185__contrast_080.png,FURB_14185,contrast_080,FURB_14185,True,True
+SIFT,FURB_14185__contrast_120.png,FURB_14185,contrast_120,FURB_14185,True,True
+SIFT,FURB_14185__rotate_m5.png,FURB_14185,rotate_m5,FURB_14185,True,True
+SIFT,FURB_14185__rotate_p5.png,FURB_14185,rotate_p5,FURB_14185,True,True
+SIFT,FURB_3821__blur.png,FURB_3821,blur,FURB_3821,True,True
+SIFT,FURB_3821__brightness_080.png,FURB_3821,brightness_080,FURB_3821,True,True
+SIFT,FURB_3821__brightness_120.png,FURB_3821,brightness_120,FURB_3821,True,True
+SIFT,FURB_3821__contrast_080.png,FURB_3821,contrast_080,FURB_3821,True,True
+SIFT,FURB_3821__contrast_120.png,FURB_3821,contrast_120,FURB_3821,True,True
+SIFT,FURB_3821__rotate_m5.png,FURB_3821,rotate_m5,FURB_3821,True,True
+SIFT,FURB_3821__rotate_p5.png,FURB_3821,rotate_p5,FURB_3821,True,True
+SIFT,FURB_3905__blur.png,FURB_3905,blur,FURB_3905,True,True
+SIFT,FURB_3905__brightness_080.png,FURB_3905,brightness_080,FURB_3905,True,True
+SIFT,FURB_3905__brightness_120.png,FURB_3905,brightness_120,FURB_3905,True,True
+SIFT,FURB_3905__contrast_080.png,FURB_3905,contrast_080,FURB_3905,True,True
+SIFT,FURB_3905__contrast_120.png,FURB_3905,contrast_120,FURB_3905,True,True
+SIFT,FURB_3905__rotate_m5.png,FURB_3905,rotate_m5,FURB_3905,True,True
+SIFT,FURB_3905__rotate_p5.png,FURB_3905,rotate_p5,FURB_3905,True,True
+SIFT,FURB_3913__blur.png,FURB_3913,blur,FURB_3913,True,True
+SIFT,FURB_3913__brightness_080.png,FURB_3913,brightness_080,FURB_3913,True,True
+SIFT,FURB_3913__brightness_120.png,FURB_3913,brightness_120,FURB_3913,True,True
+SIFT,FURB_3913__contrast_080.png,FURB_3913,contrast_080,FURB_3913,True,True
+SIFT,FURB_3913__contrast_120.png,FURB_3913,contrast_120,FURB_3913,True,True
+SIFT,FURB_3913__rotate_m5.png,FURB_3913,rotate_m5,FURB_3913,True,True
+SIFT,FURB_3913__rotate_p5.png,FURB_3913,rotate_p5,FURB_3913,True,True
+SIFT,FURB_3914__blur.png,FURB_3914,blur,FURB_3914,True,True
+SIFT,FURB_3914__brightness_080.png,FURB_3914,brightness_080,FURB_3914,True,True
+SIFT,FURB_3914__brightness_120.png,FURB_3914,brightness_120,FURB_3914,True,True
+SIFT,FURB_3914__contrast_080.png,FURB_3914,contrast_080,FURB_3914,True,True
+SIFT,FURB_3914__contrast_120.png,FURB_3914,contrast_120,FURB_3914,True,True
+SIFT,FURB_3914__rotate_m5.png,FURB_3914,rotate_m5,FURB_3914,True,True
+SIFT,FURB_3914__rotate_p5.png,FURB_3914,rotate_p5,FURB_3914,True,True
+SIFT,FURB_3915__blur.png,FURB_3915,blur,FURB_3915,True,True
+SIFT,FURB_3915__brightness_080.png,FURB_3915,brightness_080,FURB_3915,True,True
+SIFT,FURB_3915__brightness_120.png,FURB_3915,brightness_120,FURB_3915,True,True
+SIFT,FURB_3915__contrast_080.png,FURB_3915,contrast_080,FURB_3915,True,True
+SIFT,FURB_3915__contrast_120.png,FURB_3915,contrast_120,FURB_3915,True,True
+SIFT,FURB_3915__rotate_m5.png,FURB_3915,rotate_m5,FURB_3915,True,True
+SIFT,FURB_3915__rotate_p5.png,FURB_3915,rotate_p5,FURB_3915,True,True
+SIFT,FURB_3918__blur.png,FURB_3918,blur,FURB_3918,True,True
+SIFT,FURB_3918__brightness_080.png,FURB_3918,brightness_080,FURB_3918,True,True
+SIFT,FURB_3918__brightness_120.png,FURB_3918,brightness_120,FURB_3918,True,True
+SIFT,FURB_3918__contrast_080.png,FURB_3918,contrast_080,FURB_3918,True,True
+SIFT,FURB_3918__contrast_120.png,FURB_3918,contrast_120,FURB_3918,True,True
+SIFT,FURB_3918__rotate_m5.png,FURB_3918,rotate_m5,FURB_3918,True,True
+SIFT,FURB_3918__rotate_p5.png,FURB_3918,rotate_p5,FURB_3918,True,True
+SIFT,FURB_3919__blur.png,FURB_3919,blur,FURB_3919,True,True
+SIFT,FURB_3919__brightness_080.png,FURB_3919,brightness_080,FURB_3919,True,True
+SIFT,FURB_3919__brightness_120.png,FURB_3919,brightness_120,FURB_3919,True,True
+SIFT,FURB_3919__contrast_080.png,FURB_3919,contrast_080,FURB_3919,True,True
+SIFT,FURB_3919__contrast_120.png,FURB_3919,contrast_120,FURB_3919,True,True
+SIFT,FURB_3919__rotate_m5.png,FURB_3919,rotate_m5,FURB_3919,True,True
+SIFT,FURB_3919__rotate_p5.png,FURB_3919,rotate_p5,FURB_3919,True,True
+SIFT,FURB_3923__blur.png,FURB_3923,blur,FURB_3923,True,True
+SIFT,FURB_3923__brightness_080.png,FURB_3923,brightness_080,FURB_3923,True,True
+SIFT,FURB_3923__brightness_120.png,FURB_3923,brightness_120,FURB_3923,True,True
+SIFT,FURB_3923__contrast_080.png,FURB_3923,contrast_080,FURB_3923,True,True
+SIFT,FURB_3923__contrast_120.png,FURB_3923,contrast_120,FURB_3923,True,True
+SIFT,FURB_3923__rotate_m5.png,FURB_3923,rotate_m5,FURB_3923,True,True
+SIFT,FURB_3923__rotate_p5.png,FURB_3923,rotate_p5,FURB_3923,True,True
+SIFT,FURB_3924__blur.png,FURB_3924,blur,FURB_3924,True,True
+SIFT,FURB_3924__brightness_080.png,FURB_3924,brightness_080,FURB_3924,True,True
+SIFT,FURB_3924__brightness_120.png,FURB_3924,brightness_120,FURB_3924,True,True
+SIFT,FURB_3924__contrast_080.png,FURB_3924,contrast_080,FURB_3924,True,True
+SIFT,FURB_3924__contrast_120.png,FURB_3924,contrast_120,FURB_3924,True,True
+SIFT,FURB_3924__rotate_m5.png,FURB_3924,rotate_m5,FURB_3924,True,True
+SIFT,FURB_3924__rotate_p5.png,FURB_3924,rotate_p5,FURB_3924,True,True
+SIFT,FURB_3925__blur.png,FURB_3925,blur,FURB_3925,True,True
+SIFT,FURB_3925__brightness_080.png,FURB_3925,brightness_080,FURB_3925,True,True
+SIFT,FURB_3925__brightness_120.png,FURB_3925,brightness_120,FURB_3925,True,True
+SIFT,FURB_3925__contrast_080.png,FURB_3925,contrast_080,FURB_3925,True,True
+SIFT,FURB_3925__contrast_120.png,FURB_3925,contrast_120,FURB_3925,True,True
+SIFT,FURB_3925__rotate_m5.png,FURB_3925,rotate_m5,FURB_3925,True,True
+SIFT,FURB_3925__rotate_p5.png,FURB_3925,rotate_p5,FURB_3925,True,True
+SIFT,FURB_3926__blur.png,FURB_3926,blur,FURB_3926,True,True
+SIFT,FURB_3926__brightness_080.png,FURB_3926,brightness_080,FURB_3926,True,True
+SIFT,FURB_3926__brightness_120.png,FURB_3926,brightness_120,FURB_3926,True,True
+SIFT,FURB_3926__contrast_080.png,FURB_3926,contrast_080,FURB_3926,True,True
+SIFT,FURB_3926__contrast_120.png,FURB_3926,contrast_120,FURB_3926,True,True
+SIFT,FURB_3926__rotate_m5.png,FURB_3926,rotate_m5,FURB_3926,True,True
+SIFT,FURB_3926__rotate_p5.png,FURB_3926,rotate_p5,FURB_3926,True,True
+SIFT,FURB_3927__blur.png,FURB_3927,blur,FURB_3927,True,True
+SIFT,FURB_3927__brightness_080.png,FURB_3927,brightness_080,FURB_3927,True,True
+SIFT,FURB_3927__brightness_120.png,FURB_3927,brightness_120,FURB_3927,True,True
+SIFT,FURB_3927__contrast_080.png,FURB_3927,contrast_080,FURB_3927,True,True
+SIFT,FURB_3927__contrast_120.png,FURB_3927,contrast_120,FURB_3927,True,True
+SIFT,FURB_3927__rotate_m5.png,FURB_3927,rotate_m5,FURB_3927,True,True
+SIFT,FURB_3927__rotate_p5.png,FURB_3927,rotate_p5,FURB_3927,True,True
+SIFT,FURB_3928__blur.png,FURB_3928,blur,FURB_3928,True,True
+SIFT,FURB_3928__brightness_080.png,FURB_3928,brightness_080,FURB_3928,True,True
+SIFT,FURB_3928__brightness_120.png,FURB_3928,brightness_120,FURB_3928,True,True
+SIFT,FURB_3928__contrast_080.png,FURB_3928,contrast_080,FURB_3928,True,True
+SIFT,FURB_3928__contrast_120.png,FURB_3928,contrast_120,FURB_3928,True,True
+SIFT,FURB_3928__rotate_m5.png,FURB_3928,rotate_m5,FURB_3928,True,True
+SIFT,FURB_3928__rotate_p5.png,FURB_3928,rotate_p5,FURB_3928,True,True
+SIFT,FURB_3930__blur.png,FURB_3930,blur,FURB_3930,True,True
+SIFT,FURB_3930__brightness_080.png,FURB_3930,brightness_080,FURB_3930,True,True
+SIFT,FURB_3930__brightness_120.png,FURB_3930,brightness_120,FURB_3930,True,True
+SIFT,FURB_3930__contrast_080.png,FURB_3930,contrast_080,FURB_3930,True,True
+SIFT,FURB_3930__contrast_120.png,FURB_3930,contrast_120,FURB_3930,True,True
+SIFT,FURB_3930__rotate_m5.png,FURB_3930,rotate_m5,FURB_3930,True,True
+SIFT,FURB_3930__rotate_p5.png,FURB_3930,rotate_p5,FURB_3930,True,True
+Deep Embedding,FURB_14052__blur.png,FURB_14052,blur,FURB_14052,True,True
+Deep Embedding,FURB_14052__brightness_080.png,FURB_14052,brightness_080,FURB_14052,True,True
+Deep Embedding,FURB_14052__brightness_120.png,FURB_14052,brightness_120,FURB_14052,True,True
+Deep Embedding,FURB_14052__contrast_080.png,FURB_14052,contrast_080,FURB_14052,True,True
+Deep Embedding,FURB_14052__contrast_120.png,FURB_14052,contrast_120,FURB_14052,True,True
+Deep Embedding,FURB_14052__rotate_m5.png,FURB_14052,rotate_m5,FURB_14052,True,True
+Deep Embedding,FURB_14052__rotate_p5.png,FURB_14052,rotate_p5,FURB_14052,True,True
+Deep Embedding,FURB_14053__blur.png,FURB_14053,blur,FURB_14053,True,True
+Deep Embedding,FURB_14053__brightness_080.png,FURB_14053,brightness_080,FURB_14053,True,True
+Deep Embedding,FURB_14053__brightness_120.png,FURB_14053,brightness_120,FURB_14053,True,True
+Deep Embedding,FURB_14053__contrast_080.png,FURB_14053,contrast_080,FURB_14053,True,True
+Deep Embedding,FURB_14053__contrast_120.png,FURB_14053,contrast_120,FURB_14053,True,True
+Deep Embedding,FURB_14053__rotate_m5.png,FURB_14053,rotate_m5,FURB_14053,True,True
+Deep Embedding,FURB_14053__rotate_p5.png,FURB_14053,rotate_p5,FURB_14053,True,True
+Deep Embedding,FURB_14054__blur.png,FURB_14054,blur,FURB_14054,True,True
+Deep Embedding,FURB_14054__brightness_080.png,FURB_14054,brightness_080,FURB_14054,True,True
+Deep Embedding,FURB_14054__brightness_120.png,FURB_14054,brightness_120,FURB_14054,True,True
+Deep Embedding,FURB_14054__contrast_080.png,FURB_14054,contrast_080,FURB_14054,True,True
+Deep Embedding,FURB_14054__contrast_120.png,FURB_14054,contrast_120,FURB_14054,True,True
+Deep Embedding,FURB_14054__rotate_m5.png,FURB_14054,rotate_m5,FURB_14054,True,True
+Deep Embedding,FURB_14054__rotate_p5.png,FURB_14054,rotate_p5,FURB_14054,True,True
+Deep Embedding,FURB_14056__blur.png,FURB_14056,blur,FURB_14056,True,True
+Deep Embedding,FURB_14056__brightness_080.png,FURB_14056,brightness_080,FURB_14056,True,True
+Deep Embedding,FURB_14056__brightness_120.png,FURB_14056,brightness_120,FURB_14056,True,True
+Deep Embedding,FURB_14056__contrast_080.png,FURB_14056,contrast_080,FURB_14056,True,True
+Deep Embedding,FURB_14056__contrast_120.png,FURB_14056,contrast_120,FURB_14056,True,True
+Deep Embedding,FURB_14056__rotate_m5.png,FURB_14056,rotate_m5,FURB_14056,True,True
+Deep Embedding,FURB_14056__rotate_p5.png,FURB_14056,rotate_p5,FURB_14056,True,True
+Deep Embedding,FURB_14082__blur.png,FURB_14082,blur,FURB_14082,True,True
+Deep Embedding,FURB_14082__brightness_080.png,FURB_14082,brightness_080,FURB_14082,True,True
+Deep Embedding,FURB_14082__brightness_120.png,FURB_14082,brightness_120,FURB_14082,True,True
+Deep Embedding,FURB_14082__contrast_080.png,FURB_14082,contrast_080,FURB_14082,True,True
+Deep Embedding,FURB_14082__contrast_120.png,FURB_14082,contrast_120,FURB_14082,True,True
+Deep Embedding,FURB_14082__rotate_m5.png,FURB_14082,rotate_m5,FURB_14082,True,True
+Deep Embedding,FURB_14082__rotate_p5.png,FURB_14082,rotate_p5,FURB_14082,True,True
+Deep Embedding,FURB_14083__blur.png,FURB_14083,blur,FURB_14083,True,True
+Deep Embedding,FURB_14083__brightness_080.png,FURB_14083,brightness_080,FURB_14083,True,True
+Deep Embedding,FURB_14083__brightness_120.png,FURB_14083,brightness_120,FURB_14083,True,True
+Deep Embedding,FURB_14083__contrast_080.png,FURB_14083,contrast_080,FURB_14083,True,True
+Deep Embedding,FURB_14083__contrast_120.png,FURB_14083,contrast_120,FURB_14083,True,True
+Deep Embedding,FURB_14083__rotate_m5.png,FURB_14083,rotate_m5,FURB_14083,True,True
+Deep Embedding,FURB_14083__rotate_p5.png,FURB_14083,rotate_p5,FURB_14083,True,True
+Deep Embedding,FURB_14084__blur.png,FURB_14084,blur,FURB_14084,True,True
+Deep Embedding,FURB_14084__brightness_080.png,FURB_14084,brightness_080,FURB_14084,True,True
+Deep Embedding,FURB_14084__brightness_120.png,FURB_14084,brightness_120,FURB_14084,True,True
+Deep Embedding,FURB_14084__contrast_080.png,FURB_14084,contrast_080,FURB_14084,True,True
+Deep Embedding,FURB_14084__contrast_120.png,FURB_14084,contrast_120,FURB_14084,True,True
+Deep Embedding,FURB_14084__rotate_m5.png,FURB_14084,rotate_m5,FURB_14084,True,True
+Deep Embedding,FURB_14084__rotate_p5.png,FURB_14084,rotate_p5,FURB_14084,True,True
+Deep Embedding,FURB_14085__blur.png,FURB_14085,blur,FURB_14085,True,True
+Deep Embedding,FURB_14085__brightness_080.png,FURB_14085,brightness_080,FURB_14085,True,True
+Deep Embedding,FURB_14085__brightness_120.png,FURB_14085,brightness_120,FURB_14085,True,True
+Deep Embedding,FURB_14085__contrast_080.png,FURB_14085,contrast_080,FURB_14085,True,True
+Deep Embedding,FURB_14085__contrast_120.png,FURB_14085,contrast_120,FURB_14085,True,True
+Deep Embedding,FURB_14085__rotate_m5.png,FURB_14085,rotate_m5,FURB_14085,True,True
+Deep Embedding,FURB_14085__rotate_p5.png,FURB_14085,rotate_p5,FURB_14085,True,True
+Deep Embedding,FURB_14086__blur.png,FURB_14086,blur,FURB_14086,True,True
+Deep Embedding,FURB_14086__brightness_080.png,FURB_14086,brightness_080,FURB_14086,True,True
+Deep Embedding,FURB_14086__brightness_120.png,FURB_14086,brightness_120,FURB_14086,True,True
+Deep Embedding,FURB_14086__contrast_080.png,FURB_14086,contrast_080,FURB_14086,True,True
+Deep Embedding,FURB_14086__contrast_120.png,FURB_14086,contrast_120,FURB_14086,True,True
+Deep Embedding,FURB_14086__rotate_m5.png,FURB_14086,rotate_m5,FURB_14086,True,True
+Deep Embedding,FURB_14086__rotate_p5.png,FURB_14086,rotate_p5,FURB_14086,True,True
+Deep Embedding,FURB_14184__blur.png,FURB_14184,blur,FURB_14184,True,True
+Deep Embedding,FURB_14184__brightness_080.png,FURB_14184,brightness_080,FURB_14184,True,True
+Deep Embedding,FURB_14184__brightness_120.png,FURB_14184,brightness_120,FURB_14184,True,True
+Deep Embedding,FURB_14184__contrast_080.png,FURB_14184,contrast_080,FURB_14184,True,True
+Deep Embedding,FURB_14184__contrast_120.png,FURB_14184,contrast_120,FURB_14184,True,True
+Deep Embedding,FURB_14184__rotate_m5.png,FURB_14184,rotate_m5,FURB_14184,True,True
+Deep Embedding,FURB_14184__rotate_p5.png,FURB_14184,rotate_p5,FURB_14184,True,True
+Deep Embedding,FURB_14185__blur.png,FURB_14185,blur,FURB_14185,True,True
+Deep Embedding,FURB_14185__brightness_080.png,FURB_14185,brightness_080,FURB_14185,True,True
+Deep Embedding,FURB_14185__brightness_120.png,FURB_14185,brightness_120,FURB_14185,True,True
+Deep Embedding,FURB_14185__contrast_080.png,FURB_14185,contrast_080,FURB_14185,True,True
+Deep Embedding,FURB_14185__contrast_120.png,FURB_14185,contrast_120,FURB_14185,True,True
+Deep Embedding,FURB_14185__rotate_m5.png,FURB_14185,rotate_m5,FURB_14185,True,True
+Deep Embedding,FURB_14185__rotate_p5.png,FURB_14185,rotate_p5,FURB_14185,True,True
+Deep Embedding,FURB_3821__blur.png,FURB_3821,blur,FURB_3821,True,True
+Deep Embedding,FURB_3821__brightness_080.png,FURB_3821,brightness_080,FURB_3821,True,True
+Deep Embedding,FURB_3821__brightness_120.png,FURB_3821,brightness_120,FURB_3821,True,True
+Deep Embedding,FURB_3821__contrast_080.png,FURB_3821,contrast_080,FURB_3821,True,True
+Deep Embedding,FURB_3821__contrast_120.png,FURB_3821,contrast_120,FURB_3821,True,True
+Deep Embedding,FURB_3821__rotate_m5.png,FURB_3821,rotate_m5,FURB_3821,True,True
+Deep Embedding,FURB_3821__rotate_p5.png,FURB_3821,rotate_p5,FURB_3821,True,True
+Deep Embedding,FURB_3905__blur.png,FURB_3905,blur,FURB_3905,True,True
+Deep Embedding,FURB_3905__brightness_080.png,FURB_3905,brightness_080,FURB_3905,True,True
+Deep Embedding,FURB_3905__brightness_120.png,FURB_3905,brightness_120,FURB_3905,True,True
+Deep Embedding,FURB_3905__contrast_080.png,FURB_3905,contrast_080,FURB_3905,True,True
+Deep Embedding,FURB_3905__contrast_120.png,FURB_3905,contrast_120,FURB_3905,True,True
+Deep Embedding,FURB_3905__rotate_m5.png,FURB_3905,rotate_m5,FURB_3905,True,True
+Deep Embedding,FURB_3905__rotate_p5.png,FURB_3905,rotate_p5,FURB_3905,True,True
+Deep Embedding,FURB_3913__blur.png,FURB_3913,blur,FURB_3913,True,True
+Deep Embedding,FURB_3913__brightness_080.png,FURB_3913,brightness_080,FURB_3913,True,True
+Deep Embedding,FURB_3913__brightness_120.png,FURB_3913,brightness_120,FURB_3913,True,True
+Deep Embedding,FURB_3913__contrast_080.png,FURB_3913,contrast_080,FURB_3913,True,True
+Deep Embedding,FURB_3913__contrast_120.png,FURB_3913,contrast_120,FURB_3913,True,True
+Deep Embedding,FURB_3913__rotate_m5.png,FURB_3913,rotate_m5,FURB_3913,True,True
+Deep Embedding,FURB_3913__rotate_p5.png,FURB_3913,rotate_p5,FURB_3913,True,True
+Deep Embedding,FURB_3914__blur.png,FURB_3914,blur,FURB_3914,True,True
+Deep Embedding,FURB_3914__brightness_080.png,FURB_3914,brightness_080,FURB_3914,True,True
+Deep Embedding,FURB_3914__brightness_120.png,FURB_3914,brightness_120,FURB_3914,True,True
+Deep Embedding,FURB_3914__contrast_080.png,FURB_3914,contrast_080,FURB_3914,True,True
+Deep Embedding,FURB_3914__contrast_120.png,FURB_3914,contrast_120,FURB_3914,True,True
+Deep Embedding,FURB_3914__rotate_m5.png,FURB_3914,rotate_m5,FURB_3914,True,True
+Deep Embedding,FURB_3914__rotate_p5.png,FURB_3914,rotate_p5,FURB_3914,True,True
+Deep Embedding,FURB_3915__blur.png,FURB_3915,blur,FURB_3915,True,True
+Deep Embedding,FURB_3915__brightness_080.png,FURB_3915,brightness_080,FURB_3915,True,True
+Deep Embedding,FURB_3915__brightness_120.png,FURB_3915,brightness_120,FURB_3915,True,True
+Deep Embedding,FURB_3915__contrast_080.png,FURB_3915,contrast_080,FURB_3915,True,True
+Deep Embedding,FURB_3915__contrast_120.png,FURB_3915,contrast_120,FURB_3915,True,True
+Deep Embedding,FURB_3915__rotate_m5.png,FURB_3915,rotate_m5,FURB_3915,True,True
+Deep Embedding,FURB_3915__rotate_p5.png,FURB_3915,rotate_p5,FURB_3915,True,True
+Deep Embedding,FURB_3918__blur.png,FURB_3918,blur,FURB_3918,True,True
+Deep Embedding,FURB_3918__brightness_080.png,FURB_3918,brightness_080,FURB_3918,True,True
+Deep Embedding,FURB_3918__brightness_120.png,FURB_3918,brightness_120,FURB_3918,True,True
+Deep Embedding,FURB_3918__contrast_080.png,FURB_3918,contrast_080,FURB_3918,True,True
+Deep Embedding,FURB_3918__contrast_120.png,FURB_3918,contrast_120,FURB_3918,True,True
+Deep Embedding,FURB_3918__rotate_m5.png,FURB_3918,rotate_m5,FURB_3918,True,True
+Deep Embedding,FURB_3918__rotate_p5.png,FURB_3918,rotate_p5,FURB_3918,True,True
+Deep Embedding,FURB_3919__blur.png,FURB_3919,blur,FURB_3919,True,True
+Deep Embedding,FURB_3919__brightness_080.png,FURB_3919,brightness_080,FURB_3919,True,True
+Deep Embedding,FURB_3919__brightness_120.png,FURB_3919,brightness_120,FURB_3919,True,True
+Deep Embedding,FURB_3919__contrast_080.png,FURB_3919,contrast_080,FURB_3919,True,True
+Deep Embedding,FURB_3919__contrast_120.png,FURB_3919,contrast_120,FURB_3919,True,True
+Deep Embedding,FURB_3919__rotate_m5.png,FURB_3919,rotate_m5,FURB_3919,True,True
+Deep Embedding,FURB_3919__rotate_p5.png,FURB_3919,rotate_p5,FURB_3919,True,True
+Deep Embedding,FURB_3923__blur.png,FURB_3923,blur,FURB_3923,True,True
+Deep Embedding,FURB_3923__brightness_080.png,FURB_3923,brightness_080,FURB_3923,True,True
+Deep Embedding,FURB_3923__brightness_120.png,FURB_3923,brightness_120,FURB_3923,True,True
+Deep Embedding,FURB_3923__contrast_080.png,FURB_3923,contrast_080,FURB_3923,True,True
+Deep Embedding,FURB_3923__contrast_120.png,FURB_3923,contrast_120,FURB_3923,True,True
+Deep Embedding,FURB_3923__rotate_m5.png,FURB_3923,rotate_m5,FURB_3923,True,True
+Deep Embedding,FURB_3923__rotate_p5.png,FURB_3923,rotate_p5,FURB_3923,True,True
+Deep Embedding,FURB_3924__blur.png,FURB_3924,blur,FURB_3924,True,True
+Deep Embedding,FURB_3924__brightness_080.png,FURB_3924,brightness_080,FURB_3924,True,True
+Deep Embedding,FURB_3924__brightness_120.png,FURB_3924,brightness_120,FURB_3924,True,True
+Deep Embedding,FURB_3924__contrast_080.png,FURB_3924,contrast_080,FURB_3924,True,True
+Deep Embedding,FURB_3924__contrast_120.png,FURB_3924,contrast_120,FURB_3924,True,True
+Deep Embedding,FURB_3924__rotate_m5.png,FURB_3924,rotate_m5,FURB_3924,True,True
+Deep Embedding,FURB_3924__rotate_p5.png,FURB_3924,rotate_p5,FURB_3924,True,True
+Deep Embedding,FURB_3925__blur.png,FURB_3925,blur,FURB_3925,True,True
+Deep Embedding,FURB_3925__brightness_080.png,FURB_3925,brightness_080,FURB_3925,True,True
+Deep Embedding,FURB_3925__brightness_120.png,FURB_3925,brightness_120,FURB_3925,True,True
+Deep Embedding,FURB_3925__contrast_080.png,FURB_3925,contrast_080,FURB_3925,True,True
+Deep Embedding,FURB_3925__contrast_120.png,FURB_3925,contrast_120,FURB_3925,True,True
+Deep Embedding,FURB_3925__rotate_m5.png,FURB_3925,rotate_m5,FURB_3925,True,True
+Deep Embedding,FURB_3925__rotate_p5.png,FURB_3925,rotate_p5,FURB_3925,True,True
+Deep Embedding,FURB_3926__blur.png,FURB_3926,blur,FURB_3926,True,True
+Deep Embedding,FURB_3926__brightness_080.png,FURB_3926,brightness_080,FURB_3926,True,True
+Deep Embedding,FURB_3926__brightness_120.png,FURB_3926,brightness_120,FURB_3926,True,True
+Deep Embedding,FURB_3926__contrast_080.png,FURB_3926,contrast_080,FURB_3926,True,True
+Deep Embedding,FURB_3926__contrast_120.png,FURB_3926,contrast_120,FURB_3926,True,True
+Deep Embedding,FURB_3926__rotate_m5.png,FURB_3926,rotate_m5,FURB_3926,True,True
+Deep Embedding,FURB_3926__rotate_p5.png,FURB_3926,rotate_p5,FURB_3926,True,True
+Deep Embedding,FURB_3927__blur.png,FURB_3927,blur,FURB_3927,True,True
+Deep Embedding,FURB_3927__brightness_080.png,FURB_3927,brightness_080,FURB_3927,True,True
+Deep Embedding,FURB_3927__brightness_120.png,FURB_3927,brightness_120,FURB_3927,True,True
+Deep Embedding,FURB_3927__contrast_080.png,FURB_3927,contrast_080,FURB_3927,True,True
+Deep Embedding,FURB_3927__contrast_120.png,FURB_3927,contrast_120,FURB_3927,True,True
+Deep Embedding,FURB_3927__rotate_m5.png,FURB_3927,rotate_m5,FURB_3927,True,True
+Deep Embedding,FURB_3927__rotate_p5.png,FURB_3927,rotate_p5,FURB_3927,True,True
+Deep Embedding,FURB_3928__blur.png,FURB_3928,blur,FURB_3928,True,True
+Deep Embedding,FURB_3928__brightness_080.png,FURB_3928,brightness_080,FURB_3928,True,True
+Deep Embedding,FURB_3928__brightness_120.png,FURB_3928,brightness_120,FURB_3928,True,True
+Deep Embedding,FURB_3928__contrast_080.png,FURB_3928,contrast_080,FURB_3928,True,True
+Deep Embedding,FURB_3928__contrast_120.png,FURB_3928,contrast_120,FURB_3928,True,True
+Deep Embedding,FURB_3928__rotate_m5.png,FURB_3928,rotate_m5,FURB_3928,True,True
+Deep Embedding,FURB_3928__rotate_p5.png,FURB_3928,rotate_p5,FURB_3928,True,True
+Deep Embedding,FURB_3930__blur.png,FURB_3930,blur,FURB_3930,True,True
+Deep Embedding,FURB_3930__brightness_080.png,FURB_3930,brightness_080,FURB_3930,True,True
+Deep Embedding,FURB_3930__brightness_120.png,FURB_3930,brightness_120,FURB_3930,True,True
+Deep Embedding,FURB_3930__contrast_080.png,FURB_3930,contrast_080,FURB_3930,True,True
+Deep Embedding,FURB_3930__contrast_120.png,FURB_3930,contrast_120,FURB_3930,True,True
+Deep Embedding,FURB_3930__rotate_m5.png,FURB_3930,rotate_m5,FURB_3930,True,True
+Deep Embedding,FURB_3930__rotate_p5.png,FURB_3930,rotate_p5,FURB_3930,True,True

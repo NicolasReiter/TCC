@@ -1,0 +1,130 @@
+{
+  "individuals": 25,
+  "total_predictions": 525,
+  "prediction_files": {
+    "ORB": "reports/orb/orb_predictions.csv",
+    "SIFT": "reports/sift/sift_predictions.csv",
+    "Deep Embedding": "reports/deep_embedding/deep_predictions.csv"
+  },
+  "methods": {
+    "ORB": {
+      "queries": 175,
+      "top1_correct": 175,
+      "top1_accuracy": 1.0,
+      "errors": 0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "top3_correct": 175,
+      "top3_accuracy": 1.0
+    },
+    "SIFT": {
+      "queries": 175,
+      "top1_correct": 175,
+      "top1_accuracy": 1.0,
+      "errors": 0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "top3_correct": 175,
+      "top3_accuracy": 1.0
+    },
+    "Deep Embedding": {
+      "queries": 175,
+      "top1_correct": 175,
+      "top1_accuracy": 1.0,
+      "errors": 0,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "top3_correct": 175,
+      "top3_accuracy": 1.0
+    }
+  },
+  "transformations": [
+    {
+      "transformation": "blur",
+      "orb_queries": 25,
+      "orb_top1_accuracy": 1.0,
+      "orb_top3_accuracy": 1.0,
+      "sift_queries": 25,
+      "sift_top1_accuracy": 1.0,
+      "sift_top3_accuracy": 1.0,
+      "deep_queries": 25,
+      "deep_top1_accuracy": 1.0,
+      "deep_top3_accuracy": 1.0
+    },
+    {
+      "transformation": "brightness_080",
+      "orb_queries": 25,
+      "orb_top1_accuracy": 1.0,
+      "orb_top3_accuracy": 1.0,
+      "sift_queries": 25,
+      "sift_top1_accuracy": 1.0,
+      "sift_top3_accuracy": 1.0,
+      "deep_queries": 25,
+      "deep_top1_accuracy": 1.0,
+      "deep_top3_accuracy": 1.0
+    },
+    {
+      "transformation": "brightness_120",
+      "orb_queries": 25,
+      "orb_top1_accuracy": 1.0,
+      "orb_top3_accuracy": 1.0,
+      "sift_queries": 25,
+      "sift_top1_accuracy": 1.0,
+      "sift_top3_accuracy": 1.0,
+      "deep_queries": 25,
+      "deep_top1_accuracy": 1.0,
+      "deep_top3_accuracy": 1.0
+    },
+    {
+      "transformation": "contrast_080",
+      "orb_queries": 25,
+      "orb_top1_accuracy": 1.0,
+      "orb_top3_accuracy": 1.0,
+      "sift_queries": 25,
+      "sift_top1_accuracy": 1.0,
+      "sift_top3_accuracy": 1.0,
+      "deep_queries": 25,
+      "deep_top1_accuracy": 1.0,
+      "deep_top3_accuracy": 1.0
+    },
+    {
+      "transformation": "contrast_120",
+      "orb_queries": 25,
+      "orb_top1_accuracy": 1.0,
+      "orb_top3_accuracy": 1.0,
+      "sift_queries": 25,
+      "sift_top1_accuracy": 1.0,
+      "sift_top3_accuracy": 1.0,
+      "deep_queries": 25,
+      "deep_top1_accuracy": 1.0,
+      "deep_top3_accuracy": 1.0
+    },
+    {
+      "transformation": "rotate_m5",
+      "orb_queries": 25,
+      "orb_top1_accuracy": 1.0,
+      "orb_top3_accuracy": 1.0,
+      "sift_queries": 25,
+      "sift_top1_accuracy": 1.0,
+      "sift_top3_accuracy": 1.0,
+      "deep_queries": 25,
+      "deep_top1_accuracy": 1.0,
+      "deep_top3_accuracy": 1.0
+    },
+    {
+      "transformation": "rotate_p5",
+      "orb_queries": 25,
+      "orb_top1_accuracy": 1.0,
+      "orb_top3_accuracy": 1.0,
+      "sift_queries": 25,
+      "sift_top1_accuracy": 1.0,
+      "sift_top3_accuracy": 1.0,
+      "deep_queries": 25,
+      "deep_top1_accuracy": 1.0,
+      "deep_top3_accuracy": 1.0
+    }
+  ]
+}

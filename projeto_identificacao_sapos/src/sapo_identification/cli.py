@@ -16,6 +16,7 @@ from .preprocessing import (
     extract_abdomen_roi,
     identify_abdomen_border,
 )
+from .evaluation import run_final_evaluation
 
 
 def _load_command_config(
@@ -507,4 +508,78 @@ def deep_embedding_command() -> None:
 
     _print_matching_summary(
         summary
+    )
+
+def final_evaluation_command() -> None:
+    config = _load_command_config(
+        "Gera a avaliação final dos métodos."
+    )
+
+    reports_dir = Path(
+        config["paths"]["reports_dir"]
+    )
+
+    summary = run_final_evaluation(
+        reports_dir
+    )
+
+    print(
+        "\nAvaliação final concluída."
+    )
+
+    print(
+        "Indivíduos: "
+        f"{summary['individuals']}"
+    )
+
+    print(
+        "Previsões analisadas: "
+        f"{summary['total_predictions']}"
+    )
+
+    print()
+
+    for (
+        method,
+        metrics,
+    ) in summary["methods"].items():
+        print(
+            f"{method}:"
+        )
+
+        print(
+            "  Top-1: "
+            f"{metrics['top1_accuracy']:.2%}"
+        )
+
+        print(
+            "  Top-3: "
+            f"{metrics['top3_accuracy']:.2%}"
+        )
+
+        print(
+            "  Precision Macro: "
+            f"{metrics['precision_macro']:.4f}"
+        )
+
+        print(
+            "  Recall Macro: "
+            f"{metrics['recall_macro']:.4f}"
+        )
+
+        print(
+            "  F1 Macro: "
+            f"{metrics['f1_macro']:.4f}"
+        )
+
+        print(
+            "  Erros: "
+            f"{metrics['errors']}"
+        )
+
+        print()
+
+    print(
+        "Resultados salvos em: "
+        f"{reports_dir / 'final'}"
     )

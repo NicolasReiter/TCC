@@ -1,0 +1,8 @@
+transformation,orb_queries,orb_top1_accuracy,orb_top3_accuracy,sift_queries,sift_top1_accuracy,sift_top3_accuracy,deep_queries,deep_top1_accuracy,deep_top3_accuracy
+blur,25,1.0,1.0,25,1.0,1.0,25,1.0,1.0
+brightness_080,25,1.0,1.0,25,1.0,1.0,25,1.0,1.0
+brightness_120,25,1.0,1.0,25,1.0,1.0,25,1.0,1.0
+contrast_080,25,1.0,1.0,25,1.0,1.0,25,1.0,1.0
+contrast_120,25,1.0,1.0,25,1.0,1.0,25,1.0,1.0
+rotate_m5,25,1.0,1.0,25,1.0,1.0,25,1.0,1.0
+rotate_p5,25,1.0,1.0,25,1.0,1.0,25,1.0,1.0

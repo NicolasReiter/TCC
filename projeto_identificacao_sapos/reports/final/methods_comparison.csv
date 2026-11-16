@@ -1,0 +1,4 @@
+method,queries,top1_correct,top1_accuracy,top3_correct,top3_accuracy,errors,precision_macro,recall_macro,f1_macro
+ORB,175,175,1.0,175,1.0,0,1.0,1.0,1.0
+SIFT,175,175,1.0,175,1.0,0,1.0,1.0,1.0
+Deep Embedding,175,175,1.0,175,1.0,0,1.0,1.0,1.0

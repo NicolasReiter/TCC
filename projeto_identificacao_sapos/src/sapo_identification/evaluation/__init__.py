@@ -1,3 +1,4 @@
+from .final import run_final_evaluation
 from .metrics import (
     evaluate_ranking,
     finalize_transformation_results,
